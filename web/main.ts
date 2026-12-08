@@ -506,9 +506,11 @@ async function showCard(a: Actor, cx: number, cy: number) {
 }
 function resetForNewThread() {
   thread = null; rope = null; tags = []; events = [];
-  for (const a of cast) { a.gone = false; a.target = a.home; }
+  for (const a of cast) { a.gone = false; a.target = a.home; (a as any).dying = undefined; }
   fires = new Map();
   shut = new Set();
+  // the last season's night and boats go too, so a fresh start is lit like the first one
+  festival = null; festivalFolk = new Set(); boats = []; falling = null;
   setCaption("");
 }
 
