@@ -11,13 +11,20 @@
 <body>
 <canvas id="stage"></canvas>
 <div id="mark" aria-hidden="true"><span>缘</span></div>
-<p id="hint">Tie a thread between two people.</p>
-<p id="caption" aria-live="polite"></p>
-<p id="aiQuery" hidden></p>
 <div id="wishes" hidden></div>
-<div id="actions"></div>
 <aside id="card" hidden></aside>
-<div id="corner"><button id="aiBtn" type="button">Watch an AI try</button><button id="graphBtn" type="button">Show the graph</button><button id="soundBtn" type="button">Sound on</button><button id="eyesBtn" type="button">Tie with your eyes</button></div>
+<div id="ledge">
+  <div id="corner" class="side"><button id="aiBtn" type="button">Watch an AI try</button><button id="graphBtn" type="button">Show the graph</button></div>
+  <div class="middle">
+    <p id="caption" aria-live="polite"></p>
+    <p id="aiQuery" hidden></p>
+    <p id="hint">Click one person, then another, to tie a red thread.</p>
+  </div>
+  <div class="side right">
+    <div id="actions"></div>
+    <div id="corner2"><button id="soundBtn" type="button">Sound on</button><button id="eyesBtn" type="button">Tie with your eyes</button></div>
+  </div>
+</div>
 <div id="eyesVideo" hidden></div>
 <section id="graph" hidden aria-label="The graph behind the town">
   <header><h2>The graph behind the town</h2><button id="graphClose" type="button" aria-label="Close">Close</button></header>

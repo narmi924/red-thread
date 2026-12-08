@@ -123,7 +123,7 @@ town.saved().then(async (saved) => {
   await tie(byId.get(t.a)!, byId.get(t.b)!);
   finishPlay(true);
   restoring = false;
-  setHint("Your town, as you left it. Pull any event on the cord to see what caused it.");
+  setHint("Your town, as you left it. Click any slip above to see what caused it.");
 }).catch(() => {});
 const TIE_WORD: Record<string, string> = { loves: "loves", grudge: "holds a grudge", friend: "friends", married: "married", betrothed: "promised", owes: "owes", feud: "feud" };
 
@@ -184,7 +184,15 @@ let boats: { t0: number; x0: number; who: Actor[] }[] = [];
 let restoring = false;
 let idleSince = performance.now() / 1000, everHovered = false;
 
-function setCaption(s: string) { caption = s; captionEl.textContent = s; }
+const HINT_IDLE = "Click one person, then another, to tie a red thread.";
+const HINT_PULL = "Click any slip above to see what caused it.";
+// the words under the stage; during a season they carry the day they happened on
+function setCaption(s: string, day?: number) {
+  caption = s;
+  if (day === undefined) { captionEl.textContent = s; return; }
+  const d = document.createElement("span"); d.className = "day"; d.textContent = `Day ${day}`;
+  captionEl.replaceChildren(d, document.createTextNode(s));
+}
 function setHint(s: string) { hintEl.textContent = s; hintEl.classList.toggle("dim", !s); }
 function setActions(btns: { label: string; cls?: string; on: () => void }[]) {
   actionsEl.replaceChildren(...btns.map((b) => { const el = document.createElement("button"); el.textContent = b.label; if (b.cls) el.className = b.cls; el.onclick = b.on; return el; }));
@@ -215,7 +223,7 @@ cv.addEventListener("pointermove", (e) => {
   hover = actorAt(mouse.x, mouse.y);
   hoverTag = mode === "done" || mode === "tracing" ? tagAt(mouse.x, mouse.y) : null;
   cv.className = mode === "tying" ? "tying" : hover || hoverTag ? "over" : "";
-  if (hoverTag && mode === "done") setCaption(hoverTag.ev.text);
+  if (hoverTag && mode === "done") setCaption(hoverTag.ev.text, hoverTag.ev.day);
 });
 cv.addEventListener("pointerdown", (e) => {
   const dpr = W / innerWidth;
@@ -227,7 +235,7 @@ cv.addEventListener("pointerdown", (e) => {
   if (ai.active) return;
   if ((mode === "idle" || mode === "tying") && a) return choose(a);
   if (mode === "tying") {
-    picked = null; mode = "idle"; setHint("Tie a thread between two people.");
+    picked = null; mode = "idle"; setHint(HINT_IDLE);
     return;
   }
   if ((mode === "done" || mode === "tracing") && a) return showCard(a, e.clientX, e.clientY);
@@ -237,7 +245,7 @@ function choose(a: Actor) {
   if (mode === "idle") {
     picked = a; mode = "tying";
     sound.pluck(262, 0.3);
-    setHint(eyes ? `Now look toward someone for ${a.name}, and hold still.` : `Now pick someone for ${a.name}.`);
+    setHint(eyes ? `Now look toward someone for ${a.name}, and hold still.` : `Now click someone for ${a.name}.`);
   } else if (mode === "tying" && a !== picked) tie(picked!, a);
 }
 
@@ -308,7 +316,7 @@ async function tie(a: Actor, b: Actor, given?: TownEvent[]) {
   events = season.events;
   tags = layoutTags(events);
   playIndex = 0; playClock = -1.2; playDay = 0; dayClock = 0;
-  setActions([{ label: "Skip", on: () => finishPlay(true) }]);
+  playActions();
 }
 
 function placeOf(ev: TownEvent) {
@@ -376,17 +384,33 @@ function finishPlay(skip: boolean) {
   mode = "done";
   refreshTies();
   setCaption("");
-  setHint("Pull any event on the cord to see what caused it.");
   setActions([]);
+  // until someone pulls their first slip, the slip of the season's biggest event breathes, and the hint names it
+  const big = pulled || !thread ? null : tags.filter((x) => !x.ghost && BIG.includes(x.ev.kind))
+    .sort((a, b) => BIG.indexOf(a.ev.kind) - BIG.indexOf(b.ev.kind) || b.ev.day - a.ev.day)[0];
+  pulse = big?.ev.id ?? null;
+  setHint(big ? `Click the "${LABEL[big.ev.kind]}" slip above to see what caused it.` : HINT_PULL);
+}
+let pulse: string | null = null, pulled = false;
+const BIG = ["fire", "elope", "death", "wedding", "ruin", "evict", "bargain", "brawl"];
+
+// how fast a season plays: at 1x every line stays up long enough to read; Faster doubles it
+let pace = 1;
+function playActions() {
+  setActions([
+    { label: pace === 1 ? "Faster" : "Slower", on: () => { pace = pace === 1 ? 2 : 1; playActions(); } },
+    { label: "Skip", on: () => finishPlay(true) },
+  ]);
 }
 
 function playStep(dt: number, t: number) {
+  dt *= pace;
   playClock += dt;
   if (playIndex >= events.length) { if (playClock > 2.5) finishPlay(false); return; }
   const ev = events[playIndex];
   if (playDay < ev.day) {
     dayClock += dt;
-    if (dayClock > 0.45) { playDay++; dayClock = 0; }
+    if (dayClock > 0.6) { playDay++; dayClock = 0; }
     return;
   }
   if (playClock < 0) {
@@ -399,14 +423,16 @@ function playStep(dt: number, t: number) {
   stage(ev, t);
   const tag = tags.find((x) => x.ev.id === ev.id);
   if (tag) tag.shown = 0.01;
-  setCaption(ev.text);
+  setCaption(ev.text, ev.day);
   sound.forEvent(ev.kind);
   playIndex++;
-  playClock = -(MINOR.has(ev.kind) ? 1.1 : 1.7 + Math.min(1, ev.text.length / 140));
+  // time to read the line before the next one comes
+  playClock = -(MINOR.has(ev.kind) ? 1.3 + ev.text.length / 60 : Math.min(5.5, 1.9 + ev.text.length / 40));
 }
 
 // ---------- pulling an event back to its thread
 async function pull(tag: Tag) {
+  pulse = null; pulled = true;
   mode = "tracing";
   setHint("");
   setActions([]);
@@ -475,7 +501,7 @@ function cutThread() {
     town.save([]);
     refreshTies();
     mode = "idle";
-    setHint("Tie a thread between two people.");
+    setHint("Click one person, then another, to tie a new thread.");
   });
 }
 
@@ -498,7 +524,7 @@ async function showCard(a: Actor, cx: number, cy: number) {
   if (!heard.length) { const li = document.createElement("li"); li.textContent = "Has heard nothing yet."; ol.append(li); }
   const p = document.createElement("p"); p.textContent = "What they know, and who told them:"; p.style.margin = "0 0 6px";
   const b = document.createElement("button"); b.textContent = `Tie a new thread from ${a.name}`;
-  b.onclick = () => { cardEl.hidden = true; resetForNewThread(); picked = a; mode = "tying"; setHint(`Now pick someone for ${a.name}.`); };
+  b.onclick = () => { cardEl.hidden = true; resetForNewThread(); picked = a; mode = "tying"; setHint(`Now click someone for ${a.name}.`); };
   cardEl.append(h, r, p, ol, b);
   cardEl.style.left = `${Math.min(cx + 16, innerWidth - 360)}px`;
   cardEl.style.top = `${Math.max(16, Math.min(cy - 120, innerHeight - 420))}px`;
@@ -711,6 +737,10 @@ function drawTags(t: number) {
     g.shadowColor = "transparent";
     if (tg.ghost) { g.setLineDash([3, 3]); g.strokeRect(tg.x - w / 2, tg.y, w, h); g.setLineDash([]); }
     if (tg.fresh) { g.strokeStyle = RED; g.strokeRect(tg.x - w / 2, tg.y, w, h); }
+    if (pulse === tg.ev.id && mode === "done") {
+      g.save(); g.strokeStyle = RED; g.lineWidth = 2 * zoom; g.globalAlpha = 0.35 + 0.45 * (0.5 + 0.5 * Math.sin(t * 4));
+      g.strokeRect(tg.x - w / 2 - 3 * zoom, tg.y - 3 * zoom, w + 6 * zoom, h + 6 * zoom); g.restore();
+    }
     g.fillStyle = onRope ? RED : "#2b160c";
     g.font = `${(onRope ? 600 : 400)} ${12 * zoom}px Georgia, serif`;
     g.fillText(LABEL[tg.ev.kind] ?? tg.ev.kind, tg.x + 4 * zoom, tg.y + 13 * zoom);
@@ -813,9 +843,9 @@ function frame() {
   // a second line of help, only for someone who has not found the hover yet
   if (mode !== "idle") idleSince = t;
   if (hover) everHovered = true;
-  if (mode === "idle" && !everHovered && !thread && t - idleSince > 6 && hintEl.textContent === "Tie a thread between two people.")
+  if (mode === "idle" && !everHovered && !thread && t - idleSince > 6 && hintEl.textContent === HINT_IDLE)
     setHint("Point at anyone to see who they already love, owe, or hate.");
-  if (everHovered && hintEl.textContent === "Point at anyone to see who they already love, owe, or hate.") setHint("Tie a thread between two people.");
+  if (everHovered && hintEl.textContent === "Point at anyone to see who they already love, owe, or hate.") setHint(HINT_IDLE);
   for (const a of cast) if ((a as any).leave && t > (a as any).leave) { a.gone = true; (a as any).leave = undefined; }
   stepCast(cast, dt, t, mode === "playing" ? 190 : 120, mode === "playing" ? focus : null);
   if (mode === "tying" || (eyes && mode === "idle")) {
@@ -918,7 +948,7 @@ function frame() {
     g.fillRect(0, 0, W, H);
   }
   // the stage ledge: rods disappear behind it, words sit on it
-  const ledge = H * 0.86;
+  const ledge = H * 0.83;
   const lg = g.createLinearGradient(0, ledge, 0, H);
   lg.addColorStop(0, "#2a170b"); lg.addColorStop(0.08, "#1a0e07"); lg.addColorStop(1, "#120a05");
   g.fillStyle = lg; g.fillRect(0, ledge, W, H - ledge);
@@ -936,8 +966,8 @@ function frame() {
       const p = rope.pts[k];
       setCaption(p.tag ? p.tag.ev.text : `${thread.a.name} and ${thread.b.name}: your thread.`);
       if (k === rope.pts.length - 1) {
-        setActions([{ label: "Cut it", cls: "cut", on: cutThread }, { label: "Pull another", on: () => { rope = null; mode = "done"; setCaption(""); setHint("Pull any event on the cord to see what caused it."); setActions([]); } }]);
-        setHint("");
+        setActions([{ label: "Cut it", cls: "cut", on: cutThread }, { label: "Pull another", on: () => { rope = null; mode = "done"; setCaption(""); setHint(HINT_PULL); setActions([]); } }]);
+        setHint("Cut the thread to see the season without it.");
       }
     }
     const shown = rope.pts.slice(0, rope.drawn + 1);

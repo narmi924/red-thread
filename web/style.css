@@ -17,16 +17,28 @@ canvas#stage.tying { cursor: crosshair; }
   mix-blend-mode: multiply;
 }
 
-#hint, #caption {
-  position: fixed; left: 50%; transform: translateX(-50%); margin: 0; text-align: center;
-  font-family: var(--serif); color: var(--paper); pointer-events: none;
-  text-shadow: 0 1px 2px rgba(0,0,0,.6);
+/* the ledge under the stage: two buttons on the left, the words in the middle, what to do next and two buttons on the right */
+#ledge {
+  position: fixed; left: 0; right: 0; bottom: 0; height: 17vh; box-sizing: border-box; padding: 0 2.4vw 2.6vh;
+  display: grid; grid-template-columns: auto minmax(0, 1fr) auto; column-gap: 2.4vw; align-items: end; pointer-events: none;
 }
-#hint { bottom: 3.2vh; font-size: clamp(18px, 2.1vw, 28px); letter-spacing: .01em; transition: opacity .6s; }
-#caption { bottom: 7.4vh; max-width: min(1100px, 80vw); font-size: clamp(16px, 1.55vw, 22px); line-height: 1.4; min-height: 1.4em; transition: opacity .3s; }
+#ledge > * { pointer-events: auto; }
+#ledge .middle { pointer-events: none; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: .6vh; min-width: 0; }
+#ledge .side { display: flex; gap: 8px; align-items: flex-end; }
+#ledge .side.right { flex-direction: column; align-items: flex-end; gap: 10px; }
+#corner2 { display: flex; gap: 8px; }
+#hint, #caption {
+  margin: 0; text-align: center; max-width: 100%;
+  font-family: var(--serif); color: var(--paper); pointer-events: none;
+  text-shadow: 0 1px 2px rgba(0,0,0,.8), 0 0 10px rgba(0,0,0,.6);
+}
+#hint { font-size: clamp(16px, 1.7vw, 24px); letter-spacing: .01em; transition: opacity .6s; }
+#caption { font-size: clamp(16px, 1.45vw, 21px); line-height: 1.4; min-height: 1.4em; transition: opacity .3s; }
+#caption .day { color: rgba(241,228,197,.6); margin-right: .5em; font-variant-numeric: oldstyle-nums; }
 #hint.dim { opacity: 0; }
 
-#actions { position: fixed; right: 2.4vw; bottom: 3.6vh; display: flex; gap: 10px; }
+#actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 10px; max-width: 42vw; }
+#actions:empty { display: none; }
 #actions button, #card button {
   font: 16px var(--serif); color: var(--paper); background: transparent; border: 1px solid rgba(241,228,197,.55);
   padding: 7px 16px; cursor: pointer; border-radius: 2px;
@@ -45,7 +57,6 @@ canvas#stage.tying { cursor: crosshair; }
 #card li small { display: block; opacity: .7; }
 #card button { color: var(--ink); border-color: rgba(43,22,12,.45); font-size: 14px; padding: 5px 12px; }
 
-#corner { position: fixed; left: 2.4vw; bottom: 3.6vh; display: flex; gap: 8px; }
 #graphBtn, #soundBtn, #eyesBtn {
   font: 15px var(--serif); color: var(--paper); background: transparent;
   border: 1px solid rgba(241,228,197,.4); padding: 6px 14px; cursor: pointer; border-radius: 2px; opacity: .8;
@@ -88,7 +99,7 @@ canvas#stage.tying { cursor: crosshair; }
 #agents th { font-weight: 600; font-size: 13px; }
 #agents th:first-child, #agents td:first-child { text-align: left; padding-left: 0; white-space: nowrap; }
 #agents td.ahead { font-weight: 700; }
-#eyesVideo { position: fixed; left: 2.4vw; bottom: calc(3.6vh + 46px); width: 128px; height: 96px; border: 1px solid rgba(241,228,197,.5); overflow: hidden; background: #000; }
+#eyesVideo { position: fixed; right: 2.4vw; bottom: calc(17vh + 8px); width: 128px; height: 96px; border: 1px solid rgba(241,228,197,.5); overflow: hidden; background: #000; }
 #eyesVideo video { width: 100%; height: 100%; object-fit: cover; }
 #eyesVideo video.mirror { transform: scaleX(-1); }
 
@@ -99,7 +110,7 @@ canvas#stage.tying { cursor: crosshair; }
 }
 #aiBtn:hover { opacity: 1; background: rgba(241,228,197,.1); }
 #aiQuery {
-  position: fixed; left: 50%; transform: translateX(-50%); bottom: 3.4vh; margin: 0; max-width: min(1100px, 82vw);
+  margin: 0; max-width: 100%;
   font: 12.5px/1.4 Consolas, "Cascadia Mono", Menlo, monospace; color: rgba(241,228,197,.62);
   white-space: nowrap; overflow: hidden; text-overflow: ellipsis; pointer-events: none;
 }
@@ -142,7 +153,6 @@ canvas#stage.tying { cursor: crosshair; }
 #rulesEdit .err { color: #8a1a0e; white-space: pre-wrap; font-family: Consolas, monospace; font-size: 12px; }
 .ledgerNote { font-style: italic; color: var(--red); }
 
-body.watching #corner { display: none; }
 
 /* the experiment's charts */
 #agents h4 { margin: 12px 0 2px; font-size: 14px; font-weight: 600; }
@@ -163,10 +173,11 @@ body.watching #corner { display: none; }
 
 /* with the drawer open, the words under the stage stay in the part of the stage that is still showing */
 body:has(#graph:not([hidden])) #hint { opacity: 0; }
-body:has(#graph:not([hidden])) #caption, body:has(#graph:not([hidden])) #aiQuery { left: calc((100vw - min(560px, 92vw)) / 2); max-width: calc(100vw - min(560px, 92vw) - 6vw); }
+body:has(#graph:not([hidden])) #ledge { right: min(560px, 92vw); }
+body:has(#graph:not([hidden])) #corner2 { display: none; }
 #wishes form.live { display: grid; grid-template-columns: 1fr; gap: 6px; margin: 4px 0 2px; }
 #wishes form.live label { display: grid; grid-template-columns: 76px 1fr; align-items: center; gap: 8px; font-size: 14px; }
 #wishes form.live input, #wishes form.live select { font: 14px var(--serif); color: var(--ink); background: #fbf4e3; border: 1px solid rgba(43,22,12,.3); padding: 4px 6px; min-width: 0; }
 #wishes form.live button[type=submit] { justify-self: start; border: 1px solid var(--red); color: var(--red); padding: 4px 16px; width: auto; display: inline-block; font-size: 15px; }
 
-body.watching #caption { left: 38vw; max-width: 56vw; }
+body.watching #corner { visibility: hidden; }
