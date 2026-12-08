@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Red Thread</title>
+<meta name="description" content="Tie one thread between two people. The town does the rest. Pull any event to see the thread that caused it.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Cg fill=%22none%22 stroke=%22%23c81d12%22 stroke-width=%223%22%3E%3Ccircle cx=%2211%22 cy=%2216%22 r=%225%22/%3E%3Ccircle cx=%2221%22 cy=%2216%22 r=%225%22/%3E%3Ccircle cx=%2216%22 cy=%2211%22 r=%225%22/%3E%3Ccircle cx=%2216%22 cy=%2221%22 r=%225%22/%3E%3C/g%3E%3C/svg%3E">
+<link rel="stylesheet" href="./web/style.css">
+</head>
+<body>
+<canvas id="stage"></canvas>
+<div id="mark" aria-hidden="true"><span>缘</span></div>
+<p id="hint">Tie a thread between two people.</p>
+<p id="caption" aria-live="polite"></p>
+<p id="aiQuery" hidden></p>
+<div id="wishes" hidden></div>
+<div id="actions"></div>
+<aside id="card" hidden></aside>
+<div id="corner"><button id="aiBtn" type="button">Watch an AI try</button><button id="graphBtn" type="button">Show the graph</button><button id="soundBtn" type="button">Sound on</button><button id="eyesBtn" type="button">Tie with your eyes</button></div>
+<div id="eyesVideo" hidden></div>
+<section id="graph" hidden aria-label="The graph behind the town">
+  <header><h2>The graph behind the town</h2><button id="graphClose" type="button" aria-label="Close">Close</button></header>
+  <p id="graphNote">Everything on stage is a Relate graph running in this tab. Each rule that moves the town is one Cypher query; every event points to whatever caused it.</p>
+  <div id="ledger"></div>
+  <div id="agents"></div>
+  <div id="rulesEdit"></div>
+  <div id="examples"></div>
+  <textarea id="query" spellcheck="false" rows="7"></textarea>
+  <div class="run"><button id="runQuery" type="button">Run</button><span id="queryInfo"></span></div>
+  <div id="result"></div>
+</section>
+<script type="module" src="./web/main.ts"></script>
+</body>
+</html>

@@ -1,0 +1,243 @@
+{
+ "town": "2000",
+ "people": 2019,
+ "tried": 20166,
+ "candidates": 599,
+ "byTier": [
+  225,
+  341,
+  33,
+  0
+ ],
+ "goals": [
+  {
+   "id": "t1-01",
+   "town": "2000",
+   "group": "generated",
+   "tier": 1,
+   "steps": 2,
+   "sig": "promised:xiaoshan+zirong",
+   "mode": "happen",
+   "kind": "promised",
+   "where": "new streets",
+   "ask": "Xiaoshan (rope maker's son) and Zirong (tanner's daughter) are promised to each other.",
+   "solutions": 2,
+   "tried": 20166,
+   "share": 0.00009917683229197659,
+   "example": [
+    "kangbin",
+    "yuqiang"
+   ]
+  },
+  {
+   "id": "t1-02",
+   "town": "2000",
+   "group": "generated",
+   "tier": 1,
+   "steps": 2,
+   "sig": "forgive:s21_carpentersyard>s21_saltshop",
+   "mode": "happen",
+   "kind": "forgive",
+   "where": "new streets",
+   "ask": "The salt shop on Lantern Alley tears up the debt the carpenter's yard on Lantern Alley owes it.",
+   "solutions": 1,
+   "tried": 20166,
+   "share": 0.000049588416145988295,
+   "example": [
+    "mingjie",
+    "songpeng"
+   ]
+  },
+  {
+   "id": "t1-03",
+   "town": "2000",
+   "group": "generated",
+   "tier": 1,
+   "steps": 1,
+   "sig": "evict:ning",
+   "mode": "prevent",
+   "kind": "evict",
+   "where": "old town",
+   "ask": "Ning (washerwoman) still lives in town when the season ends.",
+   "solutions": 37,
+   "tried": 20166,
+   "share": 0.001834771397401567,
+   "example": [
+    "an",
+    "ning"
+   ]
+  },
+  {
+   "id": "t1-04",
+   "town": "2000",
+   "group": "generated",
+   "tier": 1,
+   "steps": 1,
+   "sig": "ruin:wineshop",
+   "mode": "prevent",
+   "kind": "ruin",
+   "where": "old town",
+   "ask": "The wine shop does not run out of money and shut.",
+   "solutions": 87,
+   "tried": 20166,
+   "share": 0.0043141922047009815,
+   "example": [
+    "chun",
+    "gu"
+   ]
+  },
+  {
+   "id": "t2-01",
+   "town": "2000",
+   "group": "generated",
+   "tier": 2,
+   "steps": 4,
+   "sig": "forgive:s33_inn>s34_carts",
+   "mode": "happen",
+   "kind": "forgive",
+   "where": "new streets",
+   "ask": "The cart yard on Salt Lane 2 tears up the debt the inn on Kiln Row 2 owes it.",
+   "solutions": 1,
+   "tried": 20166,
+   "share": 0.000049588416145988295,
+   "example": [
+    "shaosheng",
+    "songjing"
+   ]
+  },
+  {
+   "id": "t2-02",
+   "town": "2000",
+   "group": "generated",
+   "tier": 2,
+   "steps": 4,
+   "sig": "brawl:hongpengdong+ruijiegang",
+   "mode": "happen",
+   "kind": "brawl",
+   "where": "new streets",
+   "ask": "Hongpengdong (hired hand) and Ruijiegang (hired hand) come to blows on market day.",
+   "solutions": 1,
+   "tried": 20166,
+   "share": 0.000049588416145988295,
+   "example": [
+    "hongpengdong",
+    "shuyingying"
+   ]
+  },
+  {
+   "id": "t2-03",
+   "town": "2000",
+   "group": "generated",
+   "tier": 2,
+   "steps": 4,
+   "sig": "burns:wineshop",
+   "mode": "happen",
+   "kind": "burns",
+   "where": "old town",
+   "ask": "The wine shop burns down.",
+   "solutions": 1,
+   "tried": 20166,
+   "share": 0.000049588416145988295,
+   "example": [
+    "mei",
+    "sheng"
+   ]
+  },
+  {
+   "id": "t2-04",
+   "town": "2000",
+   "group": "generated",
+   "tier": 2,
+   "steps": 3,
+   "sig": "bargain:teahouse>clothshop",
+   "mode": "happen",
+   "kind": "bargain",
+   "where": "old town",
+   "ask": "The teahouse cannot pay its debt to the cloth shop and hands over one of its own in marriage to clear it.",
+   "solutions": 4,
+   "tried": 20166,
+   "share": 0.00019835366458395318,
+   "example": [
+    "mei",
+    "bo"
+   ]
+  },
+  {
+   "id": "t3-01",
+   "town": "2000",
+   "group": "generated",
+   "tier": 3,
+   "steps": 5,
+   "sig": "arrest:shu",
+   "mode": "happen",
+   "kind": "arrest",
+   "where": "old town",
+   "ask": "Shu (herbalist's son) ends up locked in the constable's cells.",
+   "solutions": 8,
+   "tried": 20166,
+   "share": 0.00039670732916790636,
+   "example": [
+    "bo",
+    "ning"
+   ]
+  },
+  {
+   "id": "t3-02",
+   "town": "2000",
+   "group": "generated",
+   "tier": 3,
+   "steps": 5,
+   "sig": "burns:lanternshop",
+   "mode": "happen",
+   "kind": "burns",
+   "where": "old town",
+   "ask": "The lantern shop burns down.",
+   "solutions": 1,
+   "tried": 20166,
+   "share": 0.000049588416145988295,
+   "example": [
+    "mei",
+    "sheng"
+   ]
+  },
+  {
+   "id": "t3-03",
+   "town": "2000",
+   "group": "generated",
+   "tier": 3,
+   "steps": 5,
+   "sig": "callin:s44_carts>s45_bakery",
+   "mode": "happen",
+   "kind": "callin",
+   "where": "new streets",
+   "ask": "The bakery on Heron Lane 2 calls in the debt the cart yard on Orchard Street 2 owes it.",
+   "solutions": 1,
+   "tried": 20166,
+   "share": 0.000049588416145988295,
+   "example": [
+    "chunlianqin",
+    "linlongkai"
+   ]
+  },
+  {
+   "id": "t3-04",
+   "town": "2000",
+   "group": "generated",
+   "tier": 3,
+   "steps": 5,
+   "sig": "arrest:xiaoe",
+   "mode": "happen",
+   "kind": "arrest",
+   "where": "new streets",
+   "ask": "Xiaoe (bathhouse keeper's daughter) ends up locked in the constable's cells.",
+   "solutions": 4,
+   "tried": 20166,
+   "share": 0.00019835366458395318,
+   "example": [
+    "jiae",
+    "meifeng"
+   ]
+  }
+ ],
+ "made": "2026-12-01"
+}

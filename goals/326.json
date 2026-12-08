@@ -1,0 +1,243 @@
+{
+ "town": "326",
+ "people": 326,
+ "tried": 4266,
+ "candidates": 116,
+ "byTier": [
+  42,
+  65,
+  9,
+  0
+ ],
+ "goals": [
+  {
+   "id": "t1-01",
+   "town": "326",
+   "group": "generated",
+   "tier": 1,
+   "steps": 2,
+   "sig": "forgive:s9_ropewalk>s9_carts",
+   "mode": "happen",
+   "kind": "forgive",
+   "where": "new streets",
+   "ask": "The cart yard on Copper Street tears up the debt the rope walk on Copper Street owes it.",
+   "solutions": 1,
+   "tried": 4266,
+   "share": 0.00023441162681669012,
+   "example": [
+    "jiajie",
+    "hongkai"
+   ]
+  },
+  {
+   "id": "t1-02",
+   "town": "326",
+   "group": "generated",
+   "tier": 1,
+   "steps": 2,
+   "sig": "promised:hongjuan+meilong",
+   "mode": "happen",
+   "kind": "promised",
+   "where": "new streets",
+   "ask": "Hongjuan (rope maker's daughter) and Meilong (smith's son) are promised to each other.",
+   "solutions": 9,
+   "tried": 4266,
+   "share": 0.002109704641350211,
+   "example": [
+    "hongjuan",
+    "liangjing"
+   ]
+  },
+  {
+   "id": "t1-03",
+   "town": "326",
+   "group": "generated",
+   "tier": 1,
+   "steps": 1,
+   "sig": "evict:ning",
+   "mode": "prevent",
+   "kind": "evict",
+   "where": "old town",
+   "ask": "Ning (washerwoman) still lives in town when the season ends.",
+   "solutions": 37,
+   "tried": 4266,
+   "share": 0.008673230192217534,
+   "example": [
+    "an",
+    "ning"
+   ]
+  },
+  {
+   "id": "t1-04",
+   "town": "326",
+   "group": "generated",
+   "tier": 1,
+   "steps": 2,
+   "sig": "help:h_ning>h_hua",
+   "mode": "happen",
+   "kind": "help",
+   "where": "old town",
+   "ask": "Someone else pays the debt Ning's household owes Auntie Hua's household.",
+   "solutions": 36,
+   "tried": 4266,
+   "share": 0.008438818565400843,
+   "example": [
+    "an",
+    "ning"
+   ]
+  },
+  {
+   "id": "t2-01",
+   "town": "326",
+   "group": "generated",
+   "tier": 2,
+   "steps": 4,
+   "sig": "forgive:s8_smithy>s8_bathhouse",
+   "mode": "happen",
+   "kind": "forgive",
+   "where": "new streets",
+   "ask": "The bathhouse on Bamboo Lane tears up the debt the smithy on Bamboo Lane owes it.",
+   "solutions": 1,
+   "tried": 4266,
+   "share": 0.00023441162681669012,
+   "example": [
+    "yongcheng",
+    "linyan"
+   ]
+  },
+  {
+   "id": "t2-02",
+   "town": "326",
+   "group": "generated",
+   "tier": 2,
+   "steps": 3,
+   "sig": "wedding:hongjuan+meilong",
+   "mode": "happen",
+   "kind": "wedding",
+   "where": "new streets",
+   "ask": "Hongjuan (rope maker's daughter) and Meilong (smith's son) marry for love.",
+   "solutions": 9,
+   "tried": 4266,
+   "share": 0.002109704641350211,
+   "example": [
+    "hongjuan",
+    "liangjing"
+   ]
+  },
+  {
+   "id": "t2-03",
+   "town": "326",
+   "group": "generated",
+   "tier": 2,
+   "steps": 4,
+   "sig": "brawl:dong+jun",
+   "mode": "happen",
+   "kind": "brawl",
+   "where": "old town",
+   "ask": "Dong (porter) and Jun (cloth merchant's son) come to blows on market day.",
+   "solutions": 1,
+   "tried": 4266,
+   "share": 0.00023441162681669012,
+   "example": [
+    "mei",
+    "dong"
+   ]
+  },
+  {
+   "id": "t2-04",
+   "town": "326",
+   "group": "generated",
+   "tier": 2,
+   "steps": 4,
+   "sig": "festival:lit",
+   "mode": "happen",
+   "kind": "festival",
+   "where": "old town",
+   "ask": "Lanterns hang on the bridge on the twelfth night.",
+   "solutions": 9,
+   "tried": 4266,
+   "share": 0.002109704641350211,
+   "example": [
+    "bo",
+    "fen"
+   ]
+  },
+  {
+   "id": "t3-01",
+   "town": "326",
+   "group": "generated",
+   "tier": 3,
+   "steps": 5,
+   "sig": "arrest:ping",
+   "mode": "happen",
+   "kind": "arrest",
+   "where": "old town",
+   "ask": "Ping (apprentice) ends up locked in the constable's cells.",
+   "solutions": 7,
+   "tried": 4266,
+   "share": 0.0016408813877168307,
+   "example": [
+    "bo",
+    "yan"
+   ]
+  },
+  {
+   "id": "t3-02",
+   "town": "326",
+   "group": "generated",
+   "tier": 3,
+   "steps": 5,
+   "sig": "burns:lanternshop",
+   "mode": "happen",
+   "kind": "burns",
+   "where": "old town",
+   "ask": "The lantern shop burns down.",
+   "solutions": 1,
+   "tried": 4266,
+   "share": 0.00023441162681669012,
+   "example": [
+    "mei",
+    "sheng"
+   ]
+  },
+  {
+   "id": "t3-03",
+   "town": "326",
+   "group": "generated",
+   "tier": 3,
+   "steps": 6,
+   "sig": "arrest:bo",
+   "mode": "happen",
+   "kind": "arrest",
+   "where": "old town",
+   "ask": "Bo (boatman) ends up locked in the constable's cells.",
+   "solutions": 2,
+   "tried": 4266,
+   "share": 0.00046882325363338024,
+   "example": [
+    "bo",
+    "ning"
+   ]
+  },
+  {
+   "id": "t3-04",
+   "town": "326",
+   "group": "generated",
+   "tier": 3,
+   "steps": 5,
+   "sig": "arrest:shu",
+   "mode": "happen",
+   "kind": "arrest",
+   "where": "old town",
+   "ask": "Shu (herbalist's son) ends up locked in the constable's cells.",
+   "solutions": 8,
+   "tried": 4266,
+   "share": 0.001875293014533521,
+   "example": [
+    "bo",
+    "ning"
+   ]
+  }
+ ],
+ "made": "2026-12-01"
+}

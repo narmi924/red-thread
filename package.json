@@ -1,0 +1,40 @@
+{
+  "name": "red-thread",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "season": "node tools/season.ts",
+    "town": "node tools/season.ts mei:bo --save town.rl",
+    "ledger": "node tools/ledger.ts --out web/ledger.json",
+    "check": "tsc -p .",
+    "test": "node --env-file-if-exists=.env --test \"test/*.test.ts\"",
+    "bigtown": "node tools/bigtown.ts",
+    "goals": "node tools/goals.ts",
+    "experiment": "node --env-file-if-exists=.env tools/experiment.ts",
+    "runs": "node --env-file-if-exists=.env tools/runsdb.ts",
+    "bench": "node --env-file-if-exists=.env tools/bench.ts",
+    "board": "node tools/board.ts",
+    "judge": "node tools/judge.ts"
+  },
+  "dependencies": {
+    "@mediapipe/tasks-vision": "1.2.3",
+    "@relate/relate": "1.4.0",
+    "@relate/relate-wasm": "1.4.0"
+  },
+  "devDependencies": {
+    "@anthropic-ai/sdk": "1.8.0",
+    "@huggingface/transformers": "3.7.6",
+    "@modelcontextprotocol/sdk": "1.32.2",
+    "@types/node": "24.19.4",
+    "openai": "7.56.0",
+    "typescript": "7.0.2",
+    "vite": "8.4.0"
+  },
+  "engines": {
+    "node": ">=22.18"
+  }
+}

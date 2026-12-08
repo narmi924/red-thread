@@ -1,0 +1,47 @@
+{
+ "people": 37,
+ "threads": 666,
+ "changed": 286,
+ "endings": 70,
+ "baseline": {
+  "a wedding for love": false,
+  "a forced wedding": true,
+  "an elopement": false,
+  "a fire": false,
+  "Granny Lu dies": true,
+  "the wine shop shuts": true,
+  "Ning is put out of her room": true,
+  "the bridge is lit on the twelfth night": false,
+  "someone is locked up": true,
+  "the constable looks away": false
+ },
+ "baselineEnd": [
+  "bridge dark",
+  "dead Granny Lu",
+  "feud the rice shop & the wine shop",
+  "left Ning",
+  "married An & Ming",
+  "married Chun & Gui",
+  "married Hong & Ru",
+  "married Jia & Tian",
+  "married Jun & Mei",
+  "married Madam Su & Wen",
+  "shut the wine shop",
+  "stripped the lantern shop",
+  "stripped the wine shop"
+ ],
+ "flips": {
+  "a wedding for love": 72,
+  "a forced wedding": 15,
+  "an elopement": 6,
+  "a fire": 4,
+  "Granny Lu dies": 31,
+  "the wine shop shuts": 87,
+  "Ning is put out of her room": 37,
+  "the bridge is lit on the twelfth night": 80,
+  "someone is locked up": 119,
+  "the constable looks away": 10
+ },
+ "seconds": 287,
+ "errors": 0
+}

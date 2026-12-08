@@ -1,0 +1,132 @@
+{
+  "season": { "days": 12, "marketEvery": 3, "festivalDay": 12 },
+  "places": [
+    { "id": "temple", "name": "the temple", "x": 0 },
+    { "id": "herbshop", "name": "the herb shop", "x": 1 },
+    { "id": "riceshop", "name": "the rice shop", "x": 2 },
+    { "id": "teahouse", "name": "the teahouse", "x": 3 },
+    { "id": "bridge", "name": "the bridge", "x": 4 },
+    { "id": "pier", "name": "the boatyard", "x": 5 },
+    { "id": "clothshop", "name": "the cloth shop", "x": 6 },
+    { "id": "lanternshop", "name": "the lantern shop", "x": 7 },
+    { "id": "wineshop", "name": "the wine shop", "x": 8 },
+    { "id": "well", "name": "the well lane", "x": 9 }
+  ],
+  "next": [
+    ["temple", "herbshop"], ["herbshop", "riceshop"], ["riceshop", "teahouse"], ["teahouse", "bridge"],
+    ["bridge", "pier"], ["pier", "clothshop"], ["clothshop", "lanternshop"], ["lanternshop", "wineshop"], ["wineshop", "well"]
+  ],
+  "households": [
+    { "id": "teahouse", "name": "the teahouse", "place": "teahouse", "silver": 10, "income": 6, "color": "green" },
+    { "id": "boatyard", "name": "the boatyard", "place": "pier", "silver": 10, "income": 8, "color": "blue", "carries": ["tea", "grain", "oil", "silk"] },
+    { "id": "clothshop", "name": "the cloth shop", "place": "clothshop", "silver": 120, "income": 10, "color": "ochre" },
+    { "id": "riceshop", "name": "the rice shop", "place": "riceshop", "silver": 30, "income": 6, "color": "umber", "carries": ["grain"] },
+    { "id": "wineshop", "name": "the wine shop", "place": "wineshop", "silver": 8, "income": 5, "color": "ink", "flammable": true },
+    { "id": "herbshop", "name": "the herb shop", "place": "herbshop", "silver": 40, "income": 5, "color": "teal" },
+    { "id": "lanternshop", "name": "the lantern shop", "place": "lanternshop", "silver": 10, "income": 5, "color": "orange", "flammable": true },
+    { "id": "h_hua", "name": "Auntie Hua", "place": "well", "lane": true, "color": "grey" , "silver": 30 },
+    { "id": "h_gu", "name": "Constable Gu", "place": "well", "lane": true, "color": "grey" , "silver": 28 },
+    { "id": "h_ning", "name": "Ning", "place": "well", "lane": true, "color": "grey", "silver": 2 },
+    { "id": "h_jing", "name": "Brother Jing", "place": "temple", "lane": true, "color": "grey" , "silver": 26 },
+    { "id": "h_mo", "name": "Old Mo", "place": "teahouse", "lane": true, "color": "grey" , "silver": 8 }
+  ],
+  "people": [
+    { "id": "fu", "name": "Fu", "role": "teahouse owner", "age": 52, "sex": "m", "house": "teahouse", "head": true },
+    { "id": "mei", "name": "Mei", "role": "tea seller", "age": 19, "sex": "f", "house": "teahouse" },
+    { "id": "tao", "name": "Tao", "role": "Fu's little son", "age": 9, "sex": "m", "house": "teahouse" },
+    { "id": "lu", "name": "Granny Lu", "role": "Fu's mother", "age": 76, "sex": "f", "house": "teahouse" },
+    { "id": "ying", "name": "Ying", "role": "tea girl", "age": 17, "sex": "f", "house": "teahouse" },
+
+    { "id": "hong", "name": "Hong", "role": "boat master", "age": 55, "sex": "m", "house": "boatyard", "head": true },
+    { "id": "bo", "name": "Bo", "role": "boatman", "age": 22, "sex": "m", "house": "boatyard" },
+    { "id": "shan", "name": "Shan", "role": "Bo's brother", "age": 17, "sex": "m", "house": "boatyard" },
+    { "id": "ru", "name": "Ru", "role": "Hong's wife", "age": 50, "sex": "f", "house": "boatyard" },
+    { "id": "kai", "name": "Kai", "role": "oarsman", "age": 25, "sex": "m", "house": "boatyard" },
+
+    { "id": "wen", "name": "Wen", "role": "cloth merchant", "age": 58, "sex": "m", "house": "clothshop", "head": true },
+    { "id": "jun", "name": "Jun", "role": "cloth merchant's son", "age": 23, "sex": "m", "house": "clothshop" },
+    { "id": "lian", "name": "Lian", "role": "cloth merchant's daughter", "age": 18, "sex": "f", "house": "clothshop" },
+    { "id": "su", "name": "Madam Su", "role": "Wen's wife", "age": 52, "sex": "f", "house": "clothshop" },
+    { "id": "pei", "name": "Pei", "role": "shop clerk", "age": 30, "sex": "m", "house": "clothshop" },
+
+    { "id": "tian", "name": "Tian", "role": "rice dealer", "age": 47, "sex": "m", "house": "riceshop", "head": true },
+    { "id": "hao", "name": "Hao", "role": "rice dealer's son", "age": 20, "sex": "m", "house": "riceshop" },
+    { "id": "nan", "name": "Nan", "role": "rice dealer's daughter", "age": 15, "sex": "f", "house": "riceshop" },
+    { "id": "jia", "name": "Jia", "role": "Tian's wife", "age": 44, "sex": "f", "house": "riceshop" },
+    { "id": "dong", "name": "Dong", "role": "porter", "age": 27, "sex": "m", "house": "riceshop" },
+
+    { "id": "gui", "name": "Gui", "role": "wine maker", "age": 50, "sex": "m", "house": "wineshop", "head": true },
+    { "id": "yan", "name": "Yan", "role": "wine maker's daughter", "age": 20, "sex": "f", "house": "wineshop" },
+    { "id": "sheng", "name": "Sheng", "role": "wine maker's son", "age": 24, "sex": "m", "house": "wineshop" },
+    { "id": "chun", "name": "Chun", "role": "Gui's wife", "age": 47, "sex": "f", "house": "wineshop" },
+
+    { "id": "ling", "name": "Doctor Ling", "role": "herbalist", "age": 63, "sex": "m", "house": "herbshop", "head": true },
+    { "id": "lan", "name": "Lan", "role": "herbalist's granddaughter", "age": 19, "sex": "f", "house": "herbshop" },
+    { "id": "ping", "name": "Ping", "role": "apprentice", "age": 18, "sex": "m", "house": "herbshop" },
+    { "id": "shu", "name": "Shu", "role": "herbalist's son", "age": 36, "sex": "m", "house": "herbshop" },
+
+    { "id": "ming", "name": "Ming", "role": "lantern maker", "age": 41, "sex": "f", "house": "lanternshop", "head": true },
+    { "id": "an", "name": "An", "role": "lantern painter", "age": 43, "sex": "m", "house": "lanternshop" },
+    { "id": "fen", "name": "Fen", "role": "lantern maker's daughter", "age": 21, "sex": "f", "house": "lanternshop" },
+    { "id": "ding", "name": "Ding", "role": "lantern maker's son", "age": 12, "sex": "m", "house": "lanternshop" },
+
+    { "id": "hua", "name": "Auntie Hua", "role": "matchmaker", "age": 61, "sex": "f", "house": "h_hua", "head": true },
+    { "id": "gu", "name": "Constable Gu", "role": "constable", "age": 45, "sex": "m", "house": "h_gu", "head": true },
+    { "id": "ning", "name": "Ning", "role": "washerwoman", "age": 33, "sex": "f", "house": "h_ning", "head": true },
+    { "id": "jing", "name": "Brother Jing", "role": "temple keeper", "age": 50, "sex": "m", "house": "h_jing", "head": true },
+    { "id": "mo", "name": "Old Mo", "role": "storyteller", "age": 72, "sex": "m", "house": "h_mo", "head": true }
+  ],
+  "backstory": [
+    { "id": "b1", "text": "Jun has watched Mei pour tea every morning since spring. He means to ask for her.",
+      "rels": [{ "type": "LOVES", "a": "jun", "b": "mei", "props": { "propose": 4 } }] },
+    { "id": "b2", "text": "Last winter the teahouse borrowed 40 strings of cash from the cloth shop to mend its roof.",
+      "rels": [{ "type": "OWES", "a": "teahouse", "b": "clothshop", "props": { "amount": 40, "due": 40 } }] },
+    { "id": "b3", "text": "The wine shop owes the boatyard 25 strings for a season of grain. It is due on day 6.",
+      "rels": [{ "type": "OWES", "a": "wineshop", "b": "boatyard", "props": { "amount": 25, "due": 6 } }] },
+    { "id": "b4", "text": "Hong's boats carry everything that comes down the river: tea, silk, grain and lamp oil.",
+      "rels": [
+        { "type": "SUPPLIES", "a": "boatyard", "b": "teahouse", "props": { "goods": "tea" } },
+        { "type": "SUPPLIES", "a": "boatyard", "b": "clothshop", "props": { "goods": "silk" } },
+        { "type": "SUPPLIES", "a": "boatyard", "b": "wineshop", "props": { "goods": "grain" } },
+        { "type": "SUPPLIES", "a": "boatyard", "b": "lanternshop", "props": { "goods": "oil" } }
+      ] },
+    { "id": "b5", "text": "Sheng and Kai fought over a game of dice last autumn. Neither has forgotten.",
+      "rels": [{ "type": "GRUDGE", "a": "sheng", "b": "kai" }] },
+    { "id": "b6", "text": "The wine shop and the rice shop have not spoken since Tian sold Gui wet grain in the flood year.",
+      "rels": [{ "type": "FEUD", "a": "wineshop", "b": "riceshop" }] },
+    { "id": "b7", "text": "Ping grinds the herbs wrong whenever Yan walks past the herb shop. He has asked Auntie Hua to speak for him.",
+      "rels": [{ "type": "LOVES", "a": "ping", "b": "yan", "props": { "propose": 5 } }] },
+    { "id": "b8", "text": "Lian buys the rice herself, though the cloth shop has servants for that.",
+      "rels": [{ "type": "LOVES", "a": "lian", "b": "hao", "props": { "propose": 7 } }] },
+    { "id": "b9", "text": "Shu takes the long way home, past the river where Ning washes clothes.",
+      "rels": [{ "type": "LOVES", "a": "shu", "b": "ning", "props": { "propose": 6 } }] },
+    { "id": "b10", "text": "Granny Lu has been coughing since the first frost.",
+      "set": [{ "id": "lu", "props": { "ill": 3, "illFrom": "b10" } }] },
+    { "id": "b11", "text": "Constable Gu has dined at the cloth shop every month for ten years.",
+      "rels": [{ "type": "FRIEND", "a": "gu", "b": "wen" }, { "type": "FRIEND", "a": "wen", "b": "gu" }] },
+    { "id": "b12", "text": "Mei and Fen grew up sharing one swing behind the lantern shop.",
+      "rels": [{ "type": "FRIEND", "a": "mei", "b": "fen" }, { "type": "FRIEND", "a": "fen", "b": "mei" }] },
+    { "id": "b13", "text": "Lan and Nan trade secrets at the well every morning.",
+      "rels": [{ "type": "FRIEND", "a": "lan", "b": "nan" }, { "type": "FRIEND", "a": "nan", "b": "lan" }] },
+    { "id": "b14", "text": "Old Mo tells Tao a new story every afternoon at the teahouse.",
+      "rels": [{ "type": "FRIEND", "a": "mo", "b": "tao" }, { "type": "FRIEND", "a": "tao", "b": "mo" }] },
+    { "id": "b15", "text": "Every year on the twelfth night the whole town hangs lanterns on the bridge.",
+      "set": [] },
+    { "id": "b16", "text": "Ning is two months behind on her rent. Auntie Hua wants the 6 strings by day 8.",
+      "rels": [{ "type": "OWES", "a": "h_ning", "b": "h_hua", "props": { "amount": 6, "due": 8 } }] },
+    { "id": "b18", "text": "Hong and Ru, Wen and Madam Su, Tian and Jia, Gui and Chun, Ming and An: married for twenty years or more.",
+      "rels": [
+        { "type": "MARRIED", "a": "hong", "b": "ru" }, { "type": "MARRIED", "a": "wen", "b": "su" },
+        { "type": "MARRIED", "a": "tian", "b": "jia" }, { "type": "MARRIED", "a": "gui", "b": "chun" },
+        { "type": "MARRIED", "a": "an", "b": "ming" }
+      ] },
+    { "id": "b17", "text": "Ming bought silk for this year's lantern shades on credit: 30 strings to the cloth shop, due on day 9.",
+      "rels": [{ "type": "OWES", "a": "lanternshop", "b": "clothshop", "props": { "amount": 30, "due": 9 } }] }
+  ],
+  "trust": [
+    ["hua", "su"], ["hua", "jia"], ["hua", "chun"], ["hua", "ru"], ["hua", "ming"], ["hua", "ning"],
+    ["hua", "jun"], ["hua", "ying"], ["hua", "gu"],
+    ["mo", "fu"], ["mo", "tao"], ["mo", "gui"], ["mo", "jing"], ["mo", "kai"],
+    ["gu", "wen"], ["mei", "fen"], ["lan", "nan"], ["hao", "shan"], ["bo", "dong"], ["pei", "an"], ["ning", "shu"]
+  ]
+}

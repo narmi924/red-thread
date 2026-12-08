@@ -1,0 +1,243 @@
+{
+ "town": "922",
+ "people": 922,
+ "tried": 12266,
+ "candidates": 314,
+ "byTier": [
+  112,
+  181,
+  21,
+  0
+ ],
+ "goals": [
+  {
+   "id": "t1-01",
+   "town": "922",
+   "group": "generated",
+   "tier": 1,
+   "steps": 2,
+   "sig": "promised:wencheng+zhixiu",
+   "mode": "happen",
+   "kind": "promised",
+   "where": "new streets",
+   "ask": "Wencheng (potter's son) and Zhixiu (innkeeper's daughter) are promised to each other.",
+   "solutions": 8,
+   "tried": 12266,
+   "share": 0.0006522093592043046,
+   "example": [
+    "dafeng",
+    "hongwei"
+   ]
+  },
+  {
+   "id": "t1-02",
+   "town": "922",
+   "group": "generated",
+   "tier": 1,
+   "steps": 2,
+   "sig": "forgive:s28_saltshop>s29_bakery",
+   "mode": "happen",
+   "kind": "forgive",
+   "where": "new streets",
+   "ask": "The bakery on Clay Lane tears up the debt the salt shop on Bell Street owes it.",
+   "solutions": 1,
+   "tried": 12266,
+   "share": 0.00008152616990053807,
+   "example": [
+    "ruihao",
+    "lianghao"
+   ]
+  },
+  {
+   "id": "t1-03",
+   "town": "922",
+   "group": "generated",
+   "tier": 1,
+   "steps": 1,
+   "sig": "seize:lanternshop",
+   "mode": "prevent",
+   "kind": "seize",
+   "where": "old town",
+   "ask": "Nobody strips the lantern shop of its stock.",
+   "solutions": 81,
+   "tried": 12266,
+   "share": 0.0066036197619435836,
+   "example": [
+    "an",
+    "hua"
+   ]
+  },
+  {
+   "id": "t1-04",
+   "town": "922",
+   "group": "generated",
+   "tier": 1,
+   "steps": 1,
+   "sig": "evict:ning",
+   "mode": "prevent",
+   "kind": "evict",
+   "where": "old town",
+   "ask": "Ning (washerwoman) still lives in town when the season ends.",
+   "solutions": 37,
+   "tried": 12266,
+   "share": 0.0030164682863199088,
+   "example": [
+    "an",
+    "ning"
+   ]
+  },
+  {
+   "id": "t2-01",
+   "town": "922",
+   "group": "generated",
+   "tier": 2,
+   "steps": 4,
+   "sig": "brawl:xiaoyun+zixia",
+   "mode": "happen",
+   "kind": "brawl",
+   "where": "new streets",
+   "ask": "Xiaoyun (apprentice) and Zixia (apprentice) come to blows on market day.",
+   "solutions": 1,
+   "tried": 12266,
+   "share": 0.00008152616990053807,
+   "example": [
+    "sihao",
+    "xiaoyun"
+   ]
+  },
+  {
+   "id": "t2-02",
+   "town": "922",
+   "group": "generated",
+   "tier": 2,
+   "steps": 3,
+   "sig": "wedding:yiyan+yongjun",
+   "mode": "happen",
+   "kind": "wedding",
+   "where": "new streets",
+   "ask": "Yiyan (baker's daughter) and Yongjun (innkeeper's son) marry for love.",
+   "solutions": 3,
+   "tried": 12266,
+   "share": 0.0002445785097016142,
+   "example": [
+    "jine",
+    "kangjuan"
+   ]
+  },
+  {
+   "id": "t2-03",
+   "town": "922",
+   "group": "generated",
+   "tier": 2,
+   "steps": 4,
+   "sig": "forgive:h_ning>riceshop",
+   "mode": "happen",
+   "kind": "forgive",
+   "where": "old town",
+   "ask": "The rice shop tears up the debt Ning's household owes it.",
+   "solutions": 2,
+   "tried": 12266,
+   "share": 0.00016305233980107615,
+   "example": [
+    "dong",
+    "ning"
+   ]
+  },
+  {
+   "id": "t2-04",
+   "town": "922",
+   "group": "generated",
+   "tier": 2,
+   "steps": 3,
+   "sig": "bargain:teahouse>clothshop",
+   "mode": "happen",
+   "kind": "bargain",
+   "where": "old town",
+   "ask": "The teahouse cannot pay its debt to the cloth shop and hands over one of its own in marriage to clear it.",
+   "solutions": 4,
+   "tried": 12266,
+   "share": 0.0003261046796021523,
+   "example": [
+    "mei",
+    "bo"
+   ]
+  },
+  {
+   "id": "t3-01",
+   "town": "922",
+   "group": "generated",
+   "tier": 3,
+   "steps": 6,
+   "sig": "arrest:shan",
+   "mode": "happen",
+   "kind": "arrest",
+   "where": "old town",
+   "ask": "Shan (Bo's brother) ends up locked in the constable's cells.",
+   "solutions": 1,
+   "tried": 12266,
+   "share": 0.00008152616990053807,
+   "example": [
+    "shan",
+    "yan"
+   ]
+  },
+  {
+   "id": "t3-02",
+   "town": "922",
+   "group": "generated",
+   "tier": 3,
+   "steps": 5,
+   "sig": "callin:s21_carpentersyard>s20_smithy",
+   "mode": "happen",
+   "kind": "callin",
+   "where": "new streets",
+   "ask": "The smithy on Fish Market calls in the debt the carpenter's yard on Lantern Alley owes it.",
+   "solutions": 1,
+   "tried": 12266,
+   "share": 0.00008152616990053807,
+   "example": [
+    "jiaqin",
+    "xinlei"
+   ]
+  },
+  {
+   "id": "t3-03",
+   "town": "922",
+   "group": "generated",
+   "tier": 3,
+   "steps": 5,
+   "sig": "burns:s28_shop1",
+   "mode": "happen",
+   "kind": "burns",
+   "where": "new streets",
+   "ask": "The noodle shop on Bell Street burns down.",
+   "solutions": 2,
+   "tried": 12266,
+   "share": 0.00016305233980107615,
+   "example": [
+    "lincheng",
+    "changyan"
+   ]
+  },
+  {
+   "id": "t3-04",
+   "town": "922",
+   "group": "generated",
+   "tier": 3,
+   "steps": 6,
+   "sig": "arrest:bo",
+   "mode": "happen",
+   "kind": "arrest",
+   "where": "old town",
+   "ask": "Bo (boatman) ends up locked in the constable's cells.",
+   "solutions": 2,
+   "tried": 12266,
+   "share": 0.00016305233980107615,
+   "example": [
+    "bo",
+    "ning"
+   ]
+  }
+ ],
+ "made": "2026-12-01"
+}

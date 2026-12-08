@@ -1,0 +1,871 @@
+{
+ "made": "2026-12-01",
+ "tiers": [
+  "1-2 steps",
+  "3-4 steps",
+  "5-6 steps",
+  "7+ steps"
+ ],
+ "towns": [
+  {
+   "town": "37",
+   "people": 37,
+   "chars": 9574
+  },
+  {
+   "town": "922",
+   "people": 922,
+   "chars": 131247
+  },
+  {
+   "town": "326",
+   "people": 326,
+   "chars": 48092
+  },
+  {
+   "town": "2000",
+   "people": 2019,
+   "chars": 292778
+  }
+ ],
+ "cells": [
+  {
+   "model": "claude-sonnet-5-5",
+   "cond": "text",
+   "town": "37",
+   "people": 37,
+   "met": 23,
+   "n": 36,
+   "tiers": [
+    {
+     "met": 12,
+     "n": 12
+    },
+    {
+     "met": 7,
+     "n": 12
+    },
+    {
+     "met": 4,
+     "n": 12
+    },
+    {
+     "met": 0,
+     "n": 0
+    }
+   ],
+   "cost": 0.06548444444444446,
+   "tokens": 10537.25,
+   "seconds": 51.27777777777778,
+   "queries": 0,
+   "timeouts": 0,
+   "noAnswer": 0
+  },
+  {
+   "model": "claude-sonnet-5-5",
+   "cond": "graph",
+   "town": "37",
+   "people": 37,
+   "met": 32,
+   "n": 36,
+   "tiers": [
+    {
+     "met": 11,
+     "n": 12
+    },
+    {
+     "met": 12,
+     "n": 12
+    },
+    {
+     "met": 9,
+     "n": 12
+    },
+    {
+     "met": 0,
+     "n": 0
+    }
+   ],
+   "cost": 0.26137527777777775,
+   "tokens": 121240.11111111111,
+   "seconds": 127.02777777777777,
+   "queries": 7.777777777777778,
+   "timeouts": 1,
+   "noAnswer": 1
+  },
+  {
+   "model": "claude-sonnet-5-5",
+   "cond": "text",
+   "town": "922",
+   "people": 922,
+   "met": 24,
+   "n": 36,
+   "tiers": [
+    {
+     "met": 12,
+     "n": 12
+    },
+    {
+     "met": 9,
+     "n": 12
+    },
+    {
+     "met": 3,
+     "n": 12
+    },
+    {
+     "met": 0,
+     "n": 0
+    }
+   ],
+   "cost": 0.09485361111111108,
+   "tokens": 69358.94444444444,
+   "seconds": 68.47222222222223,
+   "queries": 0,
+   "timeouts": 0,
+   "noAnswer": 0
+  },
+  {
+   "model": "claude-sonnet-5-5",
+   "cond": "graph",
+   "town": "922",
+   "people": 922,
+   "met": 29,
+   "n": 36,
+   "tiers": [
+    {
+     "met": 12,
+     "n": 12
+    },
+    {
+     "met": 11,
+     "n": 12
+    },
+    {
+     "met": 6,
+     "n": 12
+    },
+    {
+     "met": 0,
+     "n": 0
+    }
+   ],
+   "cost": 0.21920222222222224,
+   "tokens": 230244.97222222222,
+   "seconds": 69.05555555555556,
+   "queries": 12.222222222222221,
+   "timeouts": 0,
+   "noAnswer": 0
+  },
+  {
+   "model": "claude-sonnet-5-5",
+   "cond": "rehearse",
+   "town": "37",
+   "people": 37,
+   "met": 24,
+   "n": 24,
+   "tiers": [
+    {
+     "met": 0,
+     "n": 0
+    },
+    {
+     "met": 12,
+     "n": 12
+    },
+    {
+     "met": 12,
+     "n": 12
+    },
+    {
+     "met": 0,
+     "n": 0
+    }
+   ],
+   "cost": 0.2230195833333333,
+   "tokens": 172460.16666666666,
+   "seconds": 80.625,
+   "queries": 9.125,
+   "timeouts": 0,
+   "noAnswer": 0
+  },
+  {
+   "model": "claude-sonnet-5-5",
+   "cond": "rehearse",
+   "town": "922",
+   "people": 922,
+   "met": 24,
+   "n": 24,
+   "tiers": [
+    {
+     "met": 0,
+     "n": 0
+    },
+    {
+     "met": 12,
+     "n": 12
+    },
+    {
+     "met": 12,
+     "n": 12
+    },
+    {
+     "met": 0,
+     "n": 0
+    }
+   ],
+   "cost": 0.21877875,
+   "tokens": 261072.91666666666,
+   "seconds": 72.79166666666667,
+   "queries": 12.166666666666666,
+   "timeouts": 0,
+   "noAnswer": 0
+  },
+  {
+   "model": "deepseek-flash",
+   "cond": "graph",
+   "town": "37",
+   "people": 37,
+   "met": 25,
+   "n": 36,
+   "tiers": [
+    {
+     "met": 8,
+     "n": 12
+    },
+    {
+     "met": 10,
+     "n": 12
+    },
+    {
+     "met": 7,
+     "n": 12
+    },
+    {
+     "met": 0,
+     "n": 0
+    }
+   ],
+   "cost": 0.07969888888888887,
+   "tokens": 306990.47222222225,
+   "seconds": 385.44444444444446,
+   "queries": 13.88888888888889,
+   "timeouts": 0,
+   "noAnswer": 10
+  },
+  {
+   "model": "deepseek-flash",
+   "cond": "text",
+   "town": "37",
+   "people": 37,
+   "met": 21,
+   "n": 36,
+   "tiers": [
+    {
+     "met": 11,
+     "n": 12
+    },
+    {
+     "met": 7,
+     "n": 12
+    },
+    {
+     "met": 3,
+     "n": 12
+    },
+    {
+     "met": 0,
+     "n": 0
+    }
+   ],
+   "cost": 0.04899361111111112,
+   "tokens": 43662.333333333336,
+   "seconds": 326.6111111111111,
+   "queries": 0,
+   "timeouts": 0,
+   "noAnswer": 5
+  },
+  {
+   "model": "deepseek-flash",
+   "cond": "text",
+   "town": "922",
+   "people": 922,
+   "met": 24,
+   "n": 36,
+   "tiers": [
+    {
+     "met": 12,
+     "n": 12
+    },
+    {
+     "met": 10,
+     "n": 12
+    },
+    {
+     "met": 2,
+     "n": 12
+    },
+    {
+     "met": 0,
+     "n": 0
+    }
+   ],
+   "cost": 0.03501555555555555,
+   "tokens": 70211.61111111111,
+   "seconds": 218.38888888888889,
+   "queries": 0,
+   "timeouts": 0,
+   "noAnswer": 6
+  },
+  {
+   "model": "deepseek-flash",
+   "cond": "graph",
+   "town": "922",
+   "people": 922,
+   "met": 27,
+   "n": 36,
+   "tiers": [
+    {
+     "met": 11,
+     "n": 12
+    },
+    {
+     "met": 11,
+     "n": 12
+    },
+    {
+     "met": 5,
+     "n": 12
+    },
+    {
+     "met": 0,
+     "n": 0
+    }
+   ],
+   "cost": 0.10033138888888889,
+   "tokens": 1240611.25,
+   "seconds": 425.55555555555554,
+   "queries": 32.25,
+   "timeouts": 4,
+   "noAnswer": 5
+  },
+  {
+   "model": "deepseek-flash",
+   "cond": "rehearse",
+   "town": "37",
+   "people": 37,
+   "met": 21,
+   "n": 24,
+   "tiers": [
+    {
+     "met": 0,
+     "n": 0
+    },
+    {
+     "met": 11,
+     "n": 12
+    },
+    {
+     "met": 10,
+     "n": 12
+    },
+    {
+     "met": 0,
+     "n": 0
+    }
+   ],
+   "cost": 0.05901333333333333,
+   "tokens": 270137.375,
+   "seconds": 258.25,
+   "queries": 13.958333333333334,
+   "timeouts": 0,
+   "noAnswer": 3
+  },
+  {
+   "model": "deepseek-flash",
+   "cond": "rehearse",
+   "town": "922",
+   "people": 922,
+   "met": 21,
+   "n": 24,
+   "tiers": [
+    {
+     "met": 0,
+     "n": 0
+    },
+    {
+     "met": 12,
+     "n": 12
+    },
+    {
+     "met": 9,
+     "n": 12
+    },
+    {
+     "met": 0,
+     "n": 0
+    }
+   ],
+   "cost": 0.09524083333333332,
+   "tokens": 1177312.5416666667,
+   "seconds": 392.2916666666667,
+   "queries": 30.083333333333332,
+   "timeouts": 3,
+   "noAnswer": 3
+  },
+  {
+   "model": "gpt-6.2-sol",
+   "cond": "rehearse",
+   "town": "37",
+   "people": 37,
+   "met": 24,
+   "n": 24,
+   "tiers": [
+    {
+     "met": 0,
+     "n": 0
+    },
+    {
+     "met": 12,
+     "n": 12
+    },
+    {
+     "met": 12,
+     "n": 12
+    },
+    {
+     "met": 0,
+     "n": 0
+    }
+   ],
+   "cost": 0.058922499999999996,
+   "tokens": 64336.5,
+   "seconds": 28.5,
+   "queries": 8.583333333333334,
+   "timeouts": 0,
+   "noAnswer": 0
+  },
+  {
+   "model": "gpt-6.2-sol",
+   "cond": "rehearse",
+   "town": "922",
+   "people": 922,
+   "met": 24,
+   "n": 24,
+   "tiers": [
+    {
+     "met": 0,
+     "n": 0
+    },
+    {
+     "met": 12,
+     "n": 12
+    },
+    {
+     "met": 12,
+     "n": 12
+    },
+    {
+     "met": 0,
+     "n": 0
+    }
+   ],
+   "cost": 0.07945875000000001,
+   "tokens": 119934.70833333333,
+   "seconds": 53.333333333333336,
+   "queries": 13.75,
+   "timeouts": 0,
+   "noAnswer": 0
+  },
+  {
+   "model": "gpt-6.2-sol",
+   "cond": "text",
+   "town": "37",
+   "people": 37,
+   "met": 24,
+   "n": 36,
+   "tiers": [
+    {
+     "met": 11,
+     "n": 12
+    },
+    {
+     "met": 10,
+     "n": 12
+    },
+    {
+     "met": 3,
+     "n": 12
+    },
+    {
+     "met": 0,
+     "n": 0
+    }
+   ],
+   "cost": 0.022807222222222215,
+   "tokens": 4511.888888888889,
+   "seconds": 47.916666666666664,
+   "queries": 0,
+   "timeouts": 0,
+   "noAnswer": 1
+  },
+  {
+   "model": "gpt-6.2-sol",
+   "cond": "graph",
+   "town": "37",
+   "people": 37,
+   "met": 32,
+   "n": 36,
+   "tiers": [
+    {
+     "met": 12,
+     "n": 12
+    },
+    {
+     "met": 11,
+     "n": 12
+    },
+    {
+     "met": 9,
+     "n": 12
+    },
+    {
+     "met": 0,
+     "n": 0
+    }
+   ],
+   "cost": 0.07818749999999998,
+   "tokens": 79241.27777777778,
+   "seconds": 62.916666666666664,
+   "queries": 10,
+   "timeouts": 0,
+   "noAnswer": 0
+  },
+  {
+   "model": "gpt-6.2-sol",
+   "cond": "text",
+   "town": "326",
+   "people": 326,
+   "met": 30,
+   "n": 36,
+   "tiers": [
+    {
+     "met": 12,
+     "n": 12
+    },
+    {
+     "met": 12,
+     "n": 12
+    },
+    {
+     "met": 6,
+     "n": 12
+    },
+    {
+     "met": 0,
+     "n": 0
+    }
+   ],
+   "cost": 0.04741194444444444,
+   "tokens": 16556.777777777777,
+   "seconds": 65.30555555555556,
+   "queries": 0,
+   "timeouts": 0,
+   "noAnswer": 0
+  },
+  {
+   "model": "gpt-6.2-sol",
+   "cond": "graph",
+   "town": "326",
+   "people": 326,
+   "met": 34,
+   "n": 36,
+   "tiers": [
+    {
+     "met": 12,
+     "n": 12
+    },
+    {
+     "met": 12,
+     "n": 12
+    },
+    {
+     "met": 10,
+     "n": 12
+    },
+    {
+     "met": 0,
+     "n": 0
+    }
+   ],
+   "cost": 0.0865911111111111,
+   "tokens": 109629.69444444444,
+   "seconds": 84.11111111111111,
+   "queries": 14.444444444444445,
+   "timeouts": 0,
+   "noAnswer": 0
+  },
+  {
+   "model": "gpt-6.2-sol",
+   "cond": "text",
+   "town": "922",
+   "people": 922,
+   "met": 24,
+   "n": 36,
+   "tiers": [
+    {
+     "met": 12,
+     "n": 12
+    },
+    {
+     "met": 9,
+     "n": 12
+    },
+    {
+     "met": 3,
+     "n": 12
+    },
+    {
+     "met": 0,
+     "n": 0
+    }
+   ],
+   "cost": 0.0988236111111111,
+   "tokens": 42119.36111111111,
+   "seconds": 62.22222222222222,
+   "queries": 0,
+   "timeouts": 0,
+   "noAnswer": 0
+  },
+  {
+   "model": "gpt-6.2-sol",
+   "cond": "graph",
+   "town": "922",
+   "people": 922,
+   "met": 29,
+   "n": 36,
+   "tiers": [
+    {
+     "met": 12,
+     "n": 12
+    },
+    {
+     "met": 12,
+     "n": 12
+    },
+    {
+     "met": 5,
+     "n": 12
+    },
+    {
+     "met": 0,
+     "n": 0
+    }
+   ],
+   "cost": 0.1001775,
+   "tokens": 139185.02777777778,
+   "seconds": 102.77777777777777,
+   "queries": 17.02777777777778,
+   "timeouts": 0,
+   "noAnswer": 0
+  },
+  {
+   "model": "gpt-6.2-sol",
+   "cond": "text",
+   "town": "2000",
+   "people": 2019,
+   "met": 25,
+   "n": 36,
+   "tiers": [
+    {
+     "met": 12,
+     "n": 12
+    },
+    {
+     "met": 7,
+     "n": 12
+    },
+    {
+     "met": 6,
+     "n": 12
+    },
+    {
+     "met": 0,
+     "n": 0
+    }
+   ],
+   "cost": 0.20639222222222223,
+   "tokens": 95079.22222222222,
+   "seconds": 69.86111111111111,
+   "queries": 0,
+   "timeouts": 0,
+   "noAnswer": 0
+  },
+  {
+   "model": "gpt-6.2-sol",
+   "cond": "graph",
+   "town": "2000",
+   "people": 2019,
+   "met": 36,
+   "n": 36,
+   "tiers": [
+    {
+     "met": 12,
+     "n": 12
+    },
+    {
+     "met": 12,
+     "n": 12
+    },
+    {
+     "met": 12,
+     "n": 12
+    },
+    {
+     "met": 0,
+     "n": 0
+    }
+   ],
+   "cost": 0.10408361111111109,
+   "tokens": 148848.66666666666,
+   "seconds": 99.44444444444444,
+   "queries": 17.72222222222222,
+   "timeouts": 0,
+   "noAnswer": 0
+  },
+  {
+   "model": "gpt-6.2-sol",
+   "cond": "search",
+   "town": "37",
+   "people": 37,
+   "met": 20,
+   "n": 36,
+   "tiers": [
+    {
+     "met": 9,
+     "n": 12
+    },
+    {
+     "met": 10,
+     "n": 12
+    },
+    {
+     "met": 1,
+     "n": 12
+    },
+    {
+     "met": 0,
+     "n": 0
+    }
+   ],
+   "cost": 0.0561111111111111,
+   "tokens": 66578.63888888889,
+   "seconds": 61.388888888888886,
+   "queries": 21.47222222222222,
+   "timeouts": 0,
+   "noAnswer": 0
+  },
+  {
+   "model": "gpt-6.2-sol",
+   "cond": "search",
+   "town": "326",
+   "people": 326,
+   "met": 30,
+   "n": 36,
+   "tiers": [
+    {
+     "met": 12,
+     "n": 12
+    },
+    {
+     "met": 12,
+     "n": 12
+    },
+    {
+     "met": 6,
+     "n": 12
+    },
+    {
+     "met": 0,
+     "n": 0
+    }
+   ],
+   "cost": 0.055782777777777785,
+   "tokens": 72167.83333333333,
+   "seconds": 56.638888888888886,
+   "queries": 22.416666666666668,
+   "timeouts": 0,
+   "noAnswer": 0
+  },
+  {
+   "model": "gpt-6.2-sol",
+   "cond": "search",
+   "town": "922",
+   "people": 922,
+   "met": 27,
+   "n": 36,
+   "tiers": [
+    {
+     "met": 12,
+     "n": 12
+    },
+    {
+     "met": 12,
+     "n": 12
+    },
+    {
+     "met": 3,
+     "n": 12
+    },
+    {
+     "met": 0,
+     "n": 0
+    }
+   ],
+   "cost": 0.056882222222222244,
+   "tokens": 78831.22222222222,
+   "seconds": 52.69444444444444,
+   "queries": 24.416666666666668,
+   "timeouts": 0,
+   "noAnswer": 0
+  },
+  {
+   "model": "gpt-6.2-sol",
+   "cond": "search",
+   "town": "2000",
+   "people": 2019,
+   "met": 31,
+   "n": 36,
+   "tiers": [
+    {
+     "met": 12,
+     "n": 12
+    },
+    {
+     "met": 12,
+     "n": 12
+    },
+    {
+     "met": 7,
+     "n": 12
+    },
+    {
+     "met": 0,
+     "n": 0
+    }
+   ],
+   "cost": 0.07664666666666665,
+   "tokens": 116892.27777777778,
+   "seconds": 74.33333333333333,
+   "queries": 30.38888888888889,
+   "timeouts": 0,
+   "noAnswer": 0
+  }
+ ],
+ "spend": {
+  "claude-sonnet-5-5": 51.5,
+  "deepseek-flash": 19.23,
+  "gpt-6.2-sol": 57.09
+ },
+ "runs": 1299
+}

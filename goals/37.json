@@ -1,0 +1,243 @@
+{
+ "town": "37",
+ "people": 37,
+ "tried": 666,
+ "candidates": 66,
+ "byTier": [
+  20,
+  37,
+  9,
+  0
+ ],
+ "goals": [
+  {
+   "id": "t1-01",
+   "town": "37",
+   "group": "generated",
+   "tier": 1,
+   "steps": 2,
+   "sig": "forgive:lanternshop>boatyard",
+   "mode": "happen",
+   "kind": "forgive",
+   "where": "old town",
+   "ask": "The boatyard tears up the debt the lantern shop owes it.",
+   "solutions": 4,
+   "tried": 666,
+   "share": 0.006006006006006006,
+   "example": [
+    "hong",
+    "ming"
+   ]
+  },
+  {
+   "id": "t1-02",
+   "town": "37",
+   "group": "generated",
+   "tier": 1,
+   "steps": 1,
+   "sig": "promised:jun+mei",
+   "mode": "prevent",
+   "kind": "promised",
+   "where": "old town",
+   "ask": "Jun (cloth merchant's son) and Mei (tea seller) are never promised to each other.",
+   "solutions": 10,
+   "tried": 666,
+   "share": 0.015015015015015015,
+   "example": [
+    "jun",
+    "fen"
+   ]
+  },
+  {
+   "id": "t1-03",
+   "town": "37",
+   "group": "generated",
+   "tier": 1,
+   "steps": 2,
+   "sig": "help:wineshop>boatyard",
+   "mode": "happen",
+   "kind": "help",
+   "where": "old town",
+   "ask": "Someone else pays the debt the wine shop owes the boatyard.",
+   "solutions": 67,
+   "tried": 666,
+   "share": 0.1006006006006006,
+   "example": [
+    "chun",
+    "gu"
+   ]
+  },
+  {
+   "id": "t1-04",
+   "town": "37",
+   "group": "generated",
+   "tier": 1,
+   "steps": 1,
+   "sig": "arrest:kai",
+   "mode": "prevent",
+   "kind": "arrest",
+   "where": "old town",
+   "ask": "Kai (oarsman) stays out of the constable's cells.",
+   "solutions": 129,
+   "tried": 666,
+   "share": 0.19369369369369369,
+   "example": [
+    "bo",
+    "kai"
+   ]
+  },
+  {
+   "id": "t2-01",
+   "town": "37",
+   "group": "generated",
+   "tier": 2,
+   "steps": 3,
+   "sig": "help:teahouse>clothshop",
+   "mode": "happen",
+   "kind": "help",
+   "where": "old town",
+   "ask": "Someone else pays the debt the teahouse owes the cloth shop.",
+   "solutions": 3,
+   "tried": 666,
+   "share": 0.0045045045045045045,
+   "example": [
+    "mei",
+    "dong"
+   ]
+  },
+  {
+   "id": "t2-02",
+   "town": "37",
+   "group": "generated",
+   "tier": 2,
+   "steps": 4,
+   "sig": "brawl:lian+ying",
+   "mode": "happen",
+   "kind": "brawl",
+   "where": "old town",
+   "ask": "Lian (cloth merchant's daughter) and Ying (tea girl) come to blows on market day.",
+   "solutions": 1,
+   "tried": 666,
+   "share": 0.0015015015015015015,
+   "example": [
+    "ying",
+    "hao"
+   ]
+  },
+  {
+   "id": "t2-03",
+   "town": "37",
+   "group": "generated",
+   "tier": 2,
+   "steps": 4,
+   "sig": "forgive:h_ning>clothshop",
+   "mode": "happen",
+   "kind": "forgive",
+   "where": "old town",
+   "ask": "The cloth shop tears up the debt Ning's household owes it.",
+   "solutions": 2,
+   "tried": 666,
+   "share": 0.003003003003003003,
+   "example": [
+    "jun",
+    "ning"
+   ]
+  },
+  {
+   "id": "t2-04",
+   "town": "37",
+   "group": "generated",
+   "tier": 2,
+   "steps": 4,
+   "sig": "burns:wineshop",
+   "mode": "happen",
+   "kind": "burns",
+   "where": "old town",
+   "ask": "The wine shop burns down.",
+   "solutions": 1,
+   "tried": 666,
+   "share": 0.0015015015015015015,
+   "example": [
+    "mei",
+    "sheng"
+   ]
+  },
+  {
+   "id": "t3-01",
+   "town": "37",
+   "group": "generated",
+   "tier": 3,
+   "steps": 5,
+   "sig": "burns:lanternshop",
+   "mode": "happen",
+   "kind": "burns",
+   "where": "old town",
+   "ask": "The lantern shop burns down.",
+   "solutions": 1,
+   "tried": 666,
+   "share": 0.0015015015015015015,
+   "example": [
+    "mei",
+    "sheng"
+   ]
+  },
+  {
+   "id": "t3-02",
+   "town": "37",
+   "group": "generated",
+   "tier": 3,
+   "steps": 6,
+   "sig": "arrest:ying",
+   "mode": "happen",
+   "kind": "arrest",
+   "where": "old town",
+   "ask": "Ying (tea girl) ends up locked in the constable's cells.",
+   "solutions": 1,
+   "tried": 666,
+   "share": 0.0015015015015015015,
+   "example": [
+    "ying",
+    "hao"
+   ]
+  },
+  {
+   "id": "t3-03",
+   "town": "37",
+   "group": "generated",
+   "tier": 3,
+   "steps": 6,
+   "sig": "arrest:bo",
+   "mode": "happen",
+   "kind": "arrest",
+   "where": "old town",
+   "ask": "Bo (boatman) ends up locked in the constable's cells.",
+   "solutions": 2,
+   "tried": 666,
+   "share": 0.003003003003003003,
+   "example": [
+    "bo",
+    "ning"
+   ]
+  },
+  {
+   "id": "t3-04",
+   "town": "37",
+   "group": "generated",
+   "tier": 3,
+   "steps": 6,
+   "sig": "arrest:hao",
+   "mode": "happen",
+   "kind": "arrest",
+   "where": "old town",
+   "ask": "Hao (rice dealer's son) ends up locked in the constable's cells.",
+   "solutions": 2,
+   "tried": 666,
+   "share": 0.003003003003003003,
+   "example": [
+    "hao",
+    "ning"
+   ]
+  }
+ ],
+ "made": "2026-12-01"
+}
