@@ -25,11 +25,29 @@ const KINDS: Record<string, string> = {
   festival: "the twelfth night", reconcile: "making peace", seize: "stripping a shop", meet: "what a thread does",
 };
 
-export function describe(step: { tool: string; input: any }): string {
-  if (step.tool === "get_schema") return "It asks what the town is made of.";
+// the ward and the school
+const WARD_TOPICS: [RegExp, string][] = [
+  [/:Rule\b|\bRule\)|\.query\b/, "the rule"],
+  [/positive_t|index_case/, "who turned positive when"],
+  [/CONTACT/, "who was close to whom"],
+  [/:Person/, "the people"],
+];
+const isWard = (q: string) => /CONTACT|positive_t|index_case/.test(q);
+
+export function describe(step: { tool: string; input: any }, world = "town"): string {
+  if (step.tool === "rehearse" && step.input?.person !== undefined) return `It keeps ${step.input.person} at home on ${step.input.day} and plays the week again on a copy.`;
+  if (step.tool === "get_schema") return world === "town" ? "It asks what the town is made of." : "It asks what the graph is made of.";
   if (step.tool === "rehearse") return `It rehearses a thread between ${step.input?.a} and ${step.input?.b} on a copy of the town.`;
   if (step.tool === "search") return `It searches the passages for "${String(step.input?.query ?? step.input ?? "").slice(0, 60)}".`;
   const q = String(typeof step.input === "string" ? step.input : step.input?.statement ?? JSON.stringify(step.input ?? ""));
+  if (world !== "town" || isWard(q)) {
+    let found = WARD_TOPICS.filter(([re]) => re.test(q)).map(([, s]) => s);
+    if (found.length > 1) found = found.filter((s) => s !== "the people"); // every query about contacts names people
+    if (found[0] === "the rule") return "It reads the rule.";
+    const who = [...new Set([...q.matchAll(/\bid\s*(?::|=)\s*(\d+)|\bIN\s*\[([\d,\s]+)\]/g)].flatMap((m) => (m[1] ?? m[2]).split(/[,\s]+/).filter(Boolean)))].slice(0, 3);
+    const topic = found.slice(0, 2).join(" and ") || "the week";
+    return who.length ? `It looks at ${topic}, around ${who.join(", ")}.` : `It looks at ${topic}.`;
+  }
   const kind = q.match(/kind\s*(?:=|:)\s*'([a-z-]+)'/)?.[1] ?? q.match(/file\s*(?:=|CONTAINS|STARTS WITH)\s*'\d*-?([a-z]+)/)?.[1];
   const found = TOPICS.filter(([re]) => re.test(q)).map(([, s]) => s);
   const who = [...new Set([...q.matchAll(/id\s*(?::|=|IN)\s*\[?'([a-z_]+)'/g)].map((m) => m[1]))].slice(0, 3);

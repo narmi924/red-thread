@@ -8,6 +8,10 @@
 // with one thread; the season is played and the goal is met or it is not. Results go to
 // .cache/bench/<seed>-<streets>/runs.jsonl. Models: gpt-* (OPENAI_API_KEY), claude-* (ANTHROPIC_API_KEY),
 // deepseek-* (DEEPSEEK_API_KEY), read from .env.
+//
+//   npm run bench -- --world ward --model claude-haiku-5-5 --seed 42      the real ward instead (or --world school):
+//   "keep which one person away for which one day, so this patient never turns positive?" Questions are drawn from
+//   every move played in Relate, with the seed; each answer is played again. Records go to .cache/bench/ward-<seed>/.
 import { appendFileSync } from "node:fs";
 import { join } from "node:path";
 import { Client } from "@modelcontextprotocol/sdk/client/index.js";
@@ -27,6 +31,14 @@ const STREETS = Number(arg("streets", "3"));
 const RELATE = process.env.RELATE_BIN ?? "relate";
 if (!["text", "search", "graph", "rehearse"].includes(COND)) { console.error("--cond must be text, search, graph or rehearse"); process.exit(2); }
 if (!process.env[KEY[provider(MODEL)]]) { console.error(`${MODEL} needs ${KEY[provider(MODEL)]}. Put it in .env (see .env.example) and run again.`); process.exit(2); }
+
+const WORLD = arg("world", "");
+if (WORLD) {
+  if (WORLD !== "ward" && WORLD !== "school") { console.error("--world is ward or school"); process.exit(2); }
+  const { benchWorld } = await import("./lib/wardbench.ts");
+  await benchWorld({ world: WORLD, model: MODEL, cond: COND, runs: RUNS, seed: SEED, per: Number(arg("per-tier", "2")) });
+  process.exit(0);
+}
 
 const bench = await prepareBench(SEED, STREETS, { perTier: Number(arg("per-tier", "2")), perDistrict: Number(arg("pairs-per-district", "120")), log: console.log });
 const seed = loadSeed(bench.town);

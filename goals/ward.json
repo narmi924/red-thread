@@ -1,0 +1,615 @@
+{
+ "made": "2026-12-09",
+ "world": "ward",
+ "rule": {
+  "seconds": 300,
+  "delay": 6
+ },
+ "about": "Keep which one person away for which one day, so that this person never turns positive? A move is one person and one calendar day (Monday from the first hour); all their contacts that day never happen and the week plays again by the rule. The index case and the person to keep clear may not be picked.",
+ "pool": {
+  "pairs": 935,
+  "none": 535,
+  "some": 400,
+  "few": 333,
+  "legalMoves": 365,
+  "byTier": {
+   "1": {
+    "pairs": 347,
+    "none": 236,
+    "few": 106,
+    "fewNaive": 82,
+    "fewNotNaive": 24
+   },
+   "2": {
+    "pairs": 521,
+    "none": 269,
+    "few": 199,
+    "fewNaive": 100,
+    "fewNotNaive": 99
+   },
+   "3": {
+    "pairs": 67,
+    "none": 30,
+    "few": 28,
+    "fewNaive": 4,
+    "fewNotNaive": 24
+   }
+  },
+  "cells": {
+   "1a": 4,
+   "1b": 4,
+   "2a": 4,
+   "2b": 4,
+   "3a": 4,
+   "3b": 4
+  }
+ },
+ "questions": [
+  {
+   "id": "w1a-01",
+   "world": "ward",
+   "tier": 1,
+   "step": 2,
+   "naive": true,
+   "index": 1352,
+   "indexRole": "PAT",
+   "target": 1374,
+   "targetRole": "PAT",
+   "caught": 42,
+   "from": 1207,
+   "works": [
+    "1207 Tue",
+    "1207 Wed"
+   ],
+   "chain": [
+    1352,
+    1207,
+    1374
+   ]
+  },
+  {
+   "id": "w1a-02",
+   "world": "ward",
+   "tier": 1,
+   "step": 2,
+   "naive": true,
+   "index": 1391,
+   "indexRole": "PAT",
+   "target": 1701,
+   "targetRole": "PAT",
+   "caught": 72,
+   "from": 1157,
+   "works": [
+    "1157 Wed",
+    "1157 Thu"
+   ],
+   "chain": [
+    1391,
+    1157,
+    1701
+   ]
+  },
+  {
+   "id": "w1a-03",
+   "world": "ward",
+   "tier": 1,
+   "step": 2,
+   "naive": true,
+   "index": 1701,
+   "indexRole": "PAT",
+   "target": 1362,
+   "targetRole": "PAT",
+   "caught": 69,
+   "from": 1193,
+   "works": [
+    "1193 Wed",
+    "1193 Thu"
+   ],
+   "chain": [
+    1701,
+    1193,
+    1362
+   ]
+  },
+  {
+   "id": "w1a-04",
+   "world": "ward",
+   "tier": 1,
+   "step": 2,
+   "naive": true,
+   "index": 1660,
+   "indexRole": "MED",
+   "target": 1460,
+   "targetRole": "PAT",
+   "caught": 69,
+   "from": 1260,
+   "works": [
+    "1260 Wed",
+    "1260 Thu"
+   ],
+   "chain": [
+    1660,
+    1260,
+    1460
+   ]
+  },
+  {
+   "id": "w1b-01",
+   "world": "ward",
+   "tier": 1,
+   "step": 1,
+   "naive": false,
+   "index": 1108,
+   "indexRole": "NUR",
+   "target": 1395,
+   "targetRole": "PAT",
+   "caught": 46,
+   "from": 1108,
+   "works": [
+    "1100 Tue",
+    "1100 Wed"
+   ],
+   "chain": [
+    1108,
+    1395
+   ]
+  },
+  {
+   "id": "w1b-02",
+   "world": "ward",
+   "tier": 1,
+   "step": 2,
+   "naive": false,
+   "index": 1377,
+   "indexRole": "PAT",
+   "target": 1702,
+   "targetRole": "PAT",
+   "caught": 45,
+   "from": 1148,
+   "works": [
+    "1148 Tue"
+   ],
+   "chain": [
+    1377,
+    1148,
+    1702
+   ]
+  },
+  {
+   "id": "w1b-03",
+   "world": "ward",
+   "tier": 1,
+   "step": 2,
+   "naive": false,
+   "index": 1116,
+   "indexRole": "NUR",
+   "target": 1401,
+   "targetRole": "PAT",
+   "caught": 49,
+   "from": 1193,
+   "works": [
+    "1193 Mon"
+   ],
+   "chain": [
+    1116,
+    1193,
+    1401
+   ]
+  },
+  {
+   "id": "w1b-04",
+   "world": "ward",
+   "tier": 1,
+   "step": 2,
+   "naive": false,
+   "index": 1399,
+   "indexRole": "PAT",
+   "target": 1383,
+   "targetRole": "PAT",
+   "caught": 69,
+   "from": 1210,
+   "works": [
+    "1210 Tue"
+   ],
+   "chain": [
+    1399,
+    1210,
+    1383
+   ]
+  },
+  {
+   "id": "w2a-01",
+   "world": "ward",
+   "tier": 2,
+   "step": 3,
+   "naive": true,
+   "index": 1159,
+   "indexRole": "MED",
+   "target": 1393,
+   "targetRole": "PAT",
+   "caught": 42,
+   "from": 1207,
+   "works": [
+    "1191 Mon",
+    "1191 Tue",
+    "1207 Tue",
+    "1207 Wed"
+   ],
+   "chain": [
+    1159,
+    1191,
+    1207,
+    1393
+   ]
+  },
+  {
+   "id": "w2a-02",
+   "world": "ward",
+   "tier": 2,
+   "step": 3,
+   "naive": true,
+   "index": 1181,
+   "indexRole": "NUR",
+   "target": 1784,
+   "targetRole": "PAT",
+   "caught": 93,
+   "from": 1190,
+   "works": [
+    "1207 Wed",
+    "1190 Thu",
+    "1190 Fri"
+   ],
+   "chain": [
+    1181,
+    1164,
+    1190,
+    1784
+   ]
+  },
+  {
+   "id": "w2a-03",
+   "world": "ward",
+   "tier": 2,
+   "step": 3,
+   "naive": true,
+   "index": 1114,
+   "indexRole": "NUR",
+   "target": 1416,
+   "targetRole": "PAT",
+   "caught": 66,
+   "from": 1193,
+   "works": [
+    "1193 Wed",
+    "1193 Thu"
+   ],
+   "chain": [
+    1114,
+    1164,
+    1193,
+    1416
+   ]
+  },
+  {
+   "id": "w2a-04",
+   "world": "ward",
+   "tier": 2,
+   "step": 3,
+   "naive": true,
+   "index": 1416,
+   "indexRole": "PAT",
+   "target": 1365,
+   "targetRole": "PAT",
+   "caught": 92,
+   "from": 1295,
+   "works": [
+    "1193 Thu",
+    "1295 Thu",
+    "1295 Fri"
+   ],
+   "chain": [
+    1416,
+    1193,
+    1295,
+    1365
+   ]
+  },
+  {
+   "id": "w2b-01",
+   "world": "ward",
+   "tier": 2,
+   "step": 3,
+   "naive": false,
+   "index": 1323,
+   "indexRole": "PAT",
+   "target": 1547,
+   "targetRole": "PAT",
+   "caught": 75,
+   "from": 1164,
+   "works": [
+    "1115 Tue"
+   ],
+   "chain": [
+    1323,
+    1115,
+    1164,
+    1547
+   ]
+  },
+  {
+   "id": "w2b-02",
+   "world": "ward",
+   "tier": 2,
+   "step": 4,
+   "naive": false,
+   "index": 1105,
+   "indexRole": "NUR",
+   "target": 1378,
+   "targetRole": "PAT",
+   "caught": 66,
+   "from": 1115,
+   "works": [
+    "1393 Tue",
+    "1393 Wed",
+    "1207 Wed"
+   ],
+   "chain": [
+    1105,
+    1393,
+    1207,
+    1115,
+    1378
+   ]
+  },
+  {
+   "id": "w2b-03",
+   "world": "ward",
+   "tier": 2,
+   "step": 4,
+   "naive": false,
+   "index": 1238,
+   "indexRole": "NUR",
+   "target": 1307,
+   "targetRole": "PAT",
+   "caught": 66,
+   "from": 1115,
+   "works": [
+    "1246 Mon",
+    "1246 Tue",
+    "1378 Tue"
+   ],
+   "chain": [
+    1238,
+    1246,
+    1378,
+    1115,
+    1307
+   ]
+  },
+  {
+   "id": "w2b-04",
+   "world": "ward",
+   "tier": 2,
+   "step": 4,
+   "naive": false,
+   "index": 1320,
+   "indexRole": "PAT",
+   "target": 1352,
+   "targetRole": "PAT",
+   "caught": 89,
+   "from": 1205,
+   "works": [
+    "1157 Tue"
+   ],
+   "chain": [
+    1320,
+    1157,
+    1391,
+    1205,
+    1352
+   ]
+  },
+  {
+   "id": "w3a-01",
+   "world": "ward",
+   "tier": 3,
+   "step": 5,
+   "naive": true,
+   "index": 1246,
+   "indexRole": "NUR",
+   "target": 1784,
+   "targetRole": "PAT",
+   "caught": 93,
+   "from": 1190,
+   "works": [
+    "1190 Thu",
+    "1190 Fri"
+   ],
+   "chain": [
+    1246,
+    1352,
+    1207,
+    1210,
+    1190,
+    1784
+   ]
+  },
+  {
+   "id": "w3a-02",
+   "world": "ward",
+   "tier": 3,
+   "step": 5,
+   "naive": true,
+   "index": 1378,
+   "indexRole": "PAT",
+   "target": 1784,
+   "targetRole": "PAT",
+   "caught": 93,
+   "from": 1190,
+   "works": [
+    "1190 Thu",
+    "1190 Fri"
+   ],
+   "chain": [
+    1378,
+    1295,
+    1207,
+    1210,
+    1190,
+    1784
+   ]
+  },
+  {
+   "id": "w3a-03",
+   "world": "ward",
+   "tier": 3,
+   "step": 5,
+   "naive": true,
+   "index": 1261,
+   "indexRole": "NUR",
+   "target": 1784,
+   "targetRole": "PAT",
+   "caught": 93,
+   "from": 1190,
+   "works": [
+    "1352 Mon",
+    "1352 Tue",
+    "1190 Thu",
+    "1190 Fri"
+   ],
+   "chain": [
+    1261,
+    1352,
+    1207,
+    1210,
+    1190,
+    1784
+   ]
+  },
+  {
+   "id": "w3a-04",
+   "world": "ward",
+   "tier": 3,
+   "step": 5,
+   "naive": true,
+   "index": 1105,
+   "indexRole": "NUR",
+   "target": 1784,
+   "targetRole": "PAT",
+   "caught": 93,
+   "from": 1190,
+   "works": [
+    "1393 Tue",
+    "1393 Wed",
+    "1190 Thu",
+    "1190 Fri"
+   ],
+   "chain": [
+    1105,
+    1393,
+    1207,
+    1210,
+    1190,
+    1784
+   ]
+  },
+  {
+   "id": "w3b-01",
+   "world": "ward",
+   "tier": 3,
+   "step": 5,
+   "naive": false,
+   "index": 1393,
+   "indexRole": "PAT",
+   "target": 1469,
+   "targetRole": "PAT",
+   "caught": 71,
+   "from": 1221,
+   "works": [
+    "1207 Tue"
+   ],
+   "chain": [
+    1393,
+    1207,
+    1210,
+    1702,
+    1221,
+    1469
+   ]
+  },
+  {
+   "id": "w3b-02",
+   "world": "ward",
+   "tier": 3,
+   "step": 5,
+   "naive": false,
+   "index": 1261,
+   "indexRole": "NUR",
+   "target": 1391,
+   "targetRole": "PAT",
+   "caught": 68,
+   "from": 1193,
+   "works": [
+    "1352 Mon"
+   ],
+   "chain": [
+    1261,
+    1352,
+    1207,
+    1164,
+    1193,
+    1391
+   ]
+  },
+  {
+   "id": "w3b-03",
+   "world": "ward",
+   "tier": 3,
+   "step": 5,
+   "naive": false,
+   "index": 1168,
+   "indexRole": "MED",
+   "target": 1352,
+   "targetRole": "PAT",
+   "caught": 72,
+   "from": 1181,
+   "works": [
+    "1144 Tue",
+    "1144 Wed"
+   ],
+   "chain": [
+    1168,
+    1144,
+    1159,
+    1701,
+    1181,
+    1352
+   ]
+  },
+  {
+   "id": "w3b-04",
+   "world": "ward",
+   "tier": 3,
+   "step": 5,
+   "naive": false,
+   "index": 1130,
+   "indexRole": "MED",
+   "target": 1702,
+   "targetRole": "PAT",
+   "caught": 92,
+   "from": 1295,
+   "works": [
+    "1260 Wed",
+    "1401 Wed",
+    "1401 Thu"
+   ],
+   "chain": [
+    1130,
+    1260,
+    1401,
+    1625,
+    1295,
+    1702
+   ]
+  }
+ ]
+}

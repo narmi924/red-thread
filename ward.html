@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Red Thread: the ward</title>
+<meta name="description" content="A real week on a hospital ward in Lyon, 2010. Pick who brings an infection in, watch it pass along real contacts, and pull any case back to the first one.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Cg fill=%22none%22 stroke=%22%23c81d12%22 stroke-width=%223%22%3E%3Ccircle cx=%2211%22 cy=%2216%22 r=%225%22/%3E%3Ccircle cx=%2221%22 cy=%2216%22 r=%225%22/%3E%3Ccircle cx=%2216%22 cy=%2211%22 r=%225%22/%3E%3Ccircle cx=%2216%22 cy=%2221%22 r=%225%22/%3E%3C/g%3E%3C/svg%3E">
+<link rel="stylesheet" href="./web/style.css">
+</head>
+<body class="ward">
+<canvas id="stage"></canvas>
+<div id="mark" aria-hidden="true"><span>缘</span></div>
+<a id="door" href="./index.html">The town</a>
+<div id="wishes" hidden></div>
+<div id="ledge">
+  <div id="corner" class="side"><button id="aiBtn" type="button">Watch an AI try</button><button id="graphBtn" type="button">Show the graph</button></div>
+  <div class="middle">
+    <p id="caption" aria-live="polite"></p>
+    <p id="aiQuery" hidden></p>
+    <p id="hint"></p>
+  </div>
+  <div class="side right">
+    <div id="actions"></div>
+    <div id="corner2"><button id="soundBtn" type="button">Sound on</button></div>
+  </div>
+</div>
+<section id="graph" hidden aria-label="The graph behind the ward">
+  <header><h2>The graph behind the ward</h2><button id="graphClose" type="button" aria-label="Close">Close</button></header>
+  <p id="graphNote"></p>
+  <div id="agents"></div>
+  <div id="rulesEdit"></div>
+  <div id="examples"></div>
+  <textarea id="query" spellcheck="false" rows="7"></textarea>
+  <div class="run"><button id="runQuery" type="button">Run</button><span id="queryInfo"></span></div>
+  <div id="result"></div>
+</section>
+<script type="module" src="./web/ward-main.ts"></script>
+</body>
+</html>

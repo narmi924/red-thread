@@ -18,7 +18,8 @@
     "runs": "node --env-file-if-exists=.env tools/runsdb.ts",
     "bench": "node --env-file-if-exists=.env tools/bench.ts",
     "board": "node tools/board.ts",
-    "judge": "node tools/judge.ts"
+    "judge": "node tools/judge.ts",
+    "ward": "node tools/ward.ts"
   },
   "dependencies": {
     "@mediapipe/tasks-vision": "1.2.3",

@@ -4,15 +4,22 @@
 //
 //   node tools/lib/search.ts --town 922 --build      build .cache/search/922.rl
 //   node tools/lib/search.ts --town 922 --q "who owes the boatyard"
-import { existsSync, mkdirSync, rmSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { execFileSync } from "node:child_process";
 import { createRequire } from "node:module";
 import { join } from "node:path";
 import { root, loadSeed, arg } from "./town.ts";
 import { townPassages } from "./brief.ts";
+import { wardPassages } from "./wardbrief.ts";
+import { readWorld } from "../../ward/read.ts";
 
 const require = createRequire(import.meta.url);
 export const searchStore = (town: string) => join(root, ".cache", "search", `${town.replace(/[^a-z0-9]/gi, "_")}.rl`);
+// town: a town's name, or "ward:<index case>" / "school:<index case>" for the contact worlds
+const passagesOf = (town: string) => {
+  const m = town.match(/^(ward|school):(\d+)$/);
+  return m ? wardPassages(readWorld(m[1]), Number(m[2])) : townPassages(loadSeed(town));
+};
 
 let embedder: any;
 async function embed(texts: string[], query = false): Promise<number[][]> {
@@ -31,13 +38,26 @@ async function embed(texts: string[], query = false): Promise<number[][]> {
   return out;
 }
 
+// The contact worlds share all passages but one between index cases: keep their vectors.
+async function embedCached(group: string, texts: string[]) {
+  const file = join(root, ".cache", "search", `vectors-${group}.json`);
+  const known: Record<string, number[]> = existsSync(file) ? JSON.parse(readFileSync(file, "utf8")) : {};
+  const missing = [...new Set(texts.filter((t) => !known[t]))];
+  if (missing.length) {
+    const vs = await embed(missing);
+    missing.forEach((t, i) => (known[t] = vs[i]));
+    if (/^(ward|school)$/.test(group)) writeFileSync(file, JSON.stringify(known));
+  }
+  return texts.map((t) => known[t]);
+}
+
 export async function buildSearchStore(town: string, log = console.log) {
   const file = searchStore(town);
   mkdirSync(join(root, ".cache", "search"), { recursive: true });
   if (existsSync(file)) rmSync(file);
-  const passages = townPassages(loadSeed(town));
+  const passages = passagesOf(town);
   const t0 = performance.now();
-  const vectors = await embed(passages.map((p) => p.text));
+  const vectors = await embedCached(town.split(":")[0], passages.map((p) => p.text));
   log(`${town}: ${passages.length} passages embedded in ${((performance.now() - t0) / 1000).toFixed(0)} s`);
   const { Database } = require("@relate/relate");
   const db = Database.open(file);

@@ -1,6 +1,6 @@
 # The matchmaker experiment
 
-When does an AI agent do better with a graph than with the same facts as text, and what does it cost? This file has the method, every number, and where the graph did not win. The README has the short version.
+When does an AI agent do better with a graph than with the same facts as text, and what does it cost? This file has the method, every number, and where the graph did not win, first for the made-up town and then, under [The ward](#the-ward), for a real hospital ward. The README has the short version.
 
 ## The task
 
@@ -57,7 +57,7 @@ Wishes 5 or 6 causes away, tries that came true:
 | Claude Sonnet 5.5 (37 and 922) | 7/24 | | 15/24 | 24/24 |
 | DeepSeek Flash (37 and 922) | 5/24 | | 12/24 | 19/24 |
 
-The text side often missed the same way again and again. Across all models and tries, on "Bo ends up locked in the constable's cells" it named Bo and Mei 13 times, and on "the lantern shop burns down" Jun and Fen 9 times. Both pairs include someone the wish is about (Bo himself; Fen, the lantern maker's daughter), and neither sets off the chain: Jun and Fen simply marry, and the lantern shop's debt is torn up. `runs.rl` keeps each wrong pair (query in the README).
+The text side often missed the same way again and again. Across these three models and all their tries, on "Bo ends up locked in the constable's cells" it named Bo and Mei 13 times, and on "the lantern shop burns down" Jun and Fen 9 times. Both pairs include someone the wish is about (Bo himself; Fen, the lantern maker's daughter), and neither sets off the chain: Jun and Fen simply marry, and the lantern shop's debt is torn up. `runs.rl` keeps each wrong pair (query in the README).
 
 ### 3. Rehearsing a thread first fixes most of the rest
 
@@ -211,3 +211,219 @@ Tallied from token counts at list price (cached input at the cached price), ever
 - **Goal checking, before the full run.** The pilot showed that "the rice shop and the wine shop end their feud" was checked against one rule only, while a partnership between the two shops also ends a feud. Every goal sentence is now checked against all the rules that can make it true (a betrothal can come from three rules, a house can burn from a fire or from the fire next door), and the two kinds of goal that can come true in too many ways (feuds ending, jealousy) were dropped. Goals were made again before any of the runs above; the 44 pilot tries on the old goals are kept in `runs/` as `pilot-oldgoals` and are not counted.
 - **The 3,000-person town.** The plan was about 3,000 people. Its season takes 117 s to play, over the one-minute limit set beforehand, so the biggest town has 2,019 people (47 s).
 - **Budget.** Runs were capped by what was left on each account. All cells in the plan were run; DeepSeek Flash's extra tries for split cells stopped early, as noted above.
+
+## The ward
+
+The same test on real contacts. The contacts are real; the infection is played over them by one written rule. The question is one an infection-control team asks: keep which one person away for which one day, so that this patient never turns positive?
+
+### Data
+
+- **The ward.** SocioPatterns, *Hospital ward dynamic contact network*. A 19-bed geriatric short-stay ward of a university hospital in Lyon, Monday 6 December 2010 13:00 to Friday 10 December 14:00. 75 people wore proximity badges: 29 patients, 27 nurses and nurses' aides, 11 doctors, 8 administrative staff. 32,424 records, each one 20 seconds in which two badges were within about 1.5 m: 14,037 contacts, 648,480 seconds in all. Vanhems et al., PLoS ONE 8(9): e73970 (2013).
+- **The school.** SocioPatterns, *High school contact and friendship networks*: 327 students in nine classes of a high school in Marseille, 2 to 6 December 2013, 188,508 records. Mastrandrea, Fournet and Barrat, PLoS ONE 10(9): e0136497 (2015).
+- Both files are in `ward/` exactly as published. `ward/read.ts` adds up the 20-second records into seconds per pair per clock hour (a record stamped t covers [t − 20 s, t], so it counts in the hour its window starts in). The ward becomes 4,305 hourly contacts over 97 hours; the school 20,471 over 101.
+
+### The rule
+
+`rules-ward/spread.cypher`, one Cypher query run once per hour with `$t`, `$seconds` (300) and `$delay` (6) as parameters:
+
+- The first case can pass it on from hour 0.
+- Anyone else who turns positive in hour t can pass it on from hour t + 6.
+- Someone not yet positive turns positive in hour t if, in that hour, their contact seconds with people who can pass it on add up to 300 or more. Everyone who turns positive in the same hour does so together.
+- The source written down (`CAUGHT_FROM`) is the contact with the most seconds that hour.
+
+The rule is not a model of any real pathogen. It makes "who could have passed it to whom, along real contacts" a question with one checked answer. `npm run ward -- --seconds 600 --delay 12` plays the week with other numbers, and the page's rule editor does the same in the browser.
+
+The rule was played three ways and compared person by person, hour by hour: in Relate (`engine/ward.ts`), in plain TypeScript (`engine/spread.ts`) and in Python (`ward/spread.py`). All 75 first cases of the ward, with and without someone kept away, and under two other rules, give the same week in all three; so does the browser build (`test/ward.test.ts`). A week of the ward takes about 0.5 s in Relate, the school about 4 s.
+
+### The questions
+
+"Keep which one person away for which one day, so that this patient never turns positive?" A move is one person and one calendar day (Monday from 13:00); all of that person's contacts that day never happen and the week plays again by the rule. The first case and the patient may not be picked: 73 × 5 = 365 legal moves in the ward.
+
+1. For every one of the 75 first cases, play the week, then replay every legal move. Removing contacts can only delay or prevent infections, so a move can only matter if the person kept away is positive by that day; the rest are known to change nothing and are skipped.
+2. A pair (first case, patient who turns positive) is a candidate if one to four of the 365 moves keep the patient clear.
+3. Each candidate has a chain length (steps from the first case along `CAUGHT_FROM`) and a kind: **the obvious move works** (keeping away whoever passed it to the patient, on the day they did, is an answer) or **it does not** (there is a second route, or the one who passed it on is the first case).
+4. Four questions per tier (1–2, 3–4, 5+ steps) and kind, drawn with a fixed seed, patients spread out: 24 in the ward. 16 in the school (3–4 and 5+ steps; every student counts as someone to keep clear). Every answer was played again in Relate before the file was written: `goals/ward.json`, `goals/school.json`. Nothing in them was changed after the first model ran.
+
+Of the ward's 935 pairs of first case and patient who turns positive, 535 (57%) cannot be saved by keeping any one person away for one day. In the school, 8,872 of 18,439 (48%).
+
+In the 5+ step tier where the obvious move works, the only candidates are the same patient (1784) from four different first cases, so those four questions share a patient.
+
+### Four ways in
+
+The same four ways as in the town, with the same tools; only what they hold changes.
+
+| Way | What the agent gets |
+| --- | --- |
+| `text` | The rule, every person and role, every hourly contact with its seconds, and who turned positive when in the week as it happened. The ward is 66,519 characters (41,620 tokens); the school 258,664 (153,331). |
+| `search` | The same facts as passages: one per person per day (their contacts hour by hour), one for the rule, one for who turned positive when. Relate vector and full-text indexes, bge-small-en-v1.5 vectors. |
+| `graph` | The week in Relate, read-only through Relate's MCP server: `Person {id, role, positive_t, index_case}`, `CONTACT {t, day, at, seconds}`, and the rule as a `Rule` node holding its Cypher. Who passed it to whom is left out. |
+| `rehearse` | `graph`, plus a `rehearse` tool that plays the week on a throwaway copy with one person kept away for one day and says whether the patient stays clear. At most three. |
+
+The answer is one line, `AWAY: <id> <Mon|Tue|Wed|Thu|Fri>`, checked by playing the week again in Relate.
+
+### How it was run
+
+- Models: the cheapest of each provider, all at reasoning effort high: `claude-haiku-5-5` (Anthropic), `deepseek-flash` (DeepSeek), `gpt-6-luna` (OpenAI). Prices checked on 2026-12-09. Haiku's price for a request goes up five times past 100,000 input tokens, which the school's text crosses.
+- Claude Haiku 5.5 ran every way on the ward and the school, three tries per question (288 and 192 tries), and text, graph and rehearse on the 37- and 922-person towns (216 tries), so one model has results on both the made-up town and the real ward. DeepSeek Flash and GPT-6 Luna ran text, graph and rehearse on the ward, three tries per question (216 each).
+- The 15-minute limit, streaming, retries and records are as in the town. A try that failed on the provider's side (a server error, not an answer) was run again; the failed record stays in `runs/` and only the new one counts.
+- **Cost of one try.** Prompts were laid out so the part every question shares (the rule, the people, and for text the whole week) comes first and can be cached. A try's cost then depends on whether another try had just cached that part. Every try also records `alone`: what it would have cost run by itself, with its first request paying to write the cache and later requests in the same try reading what it wrote. The tables report `alone`; the spending below is what was charged.
+- A pilot of 28 tries (two questions per way per model) came first and is kept in `runs.rl` marked as pilot, not counted.
+
+### What came out
+
+All runs on 2026-12-09. The figures count the first three tries of every question, so every cell weighs the same.
+
+**1. On the ward every way met most questions.** Out of 72 tries (24 questions, three tries each):
+
+| Patient kept clear | Text | Search | Graph | Graph + rehearse |
+| --- | --- | --- | --- | --- |
+| Claude Haiku 5.5 | 63/72 | 72/72 | 69/72 | 69/72 |
+| DeepSeek Flash | 65/72 | | 71/72 | 72/72 |
+| GPT-6 Luna | 63/72 | | 71/72 | 71/72 |
+
+The ward is short as text (42k tokens) and has one rule, where the town has 46. The text side met 23 of 24 tries on the nearest questions and 19 or 20 of 24 on the farthest.
+
+**2. Where the obvious move fails, the text side takes it anyway.** Half the questions are ones where keeping away whoever passed it to the patient, on the day they did, is not an answer. On those, over the three models, text met 86 of 108 tries, graph 106 of 108 and rehearse 104 of 108 (Haiku's search 36 of 36). Where the obvious move works, text met 105 of 108.
+
+The wrong answers show why. All 8 of Claude Haiku 5.5's wrong answers from the text named the person who passed it to the patient; 4 of GPT-6 Luna's 9 did. On question `w3b-03` (doctor 1168 brings it in, keep patient 1352 clear) the text side kept nurse 1181 away on Thursday in 5 of its 9 tries. 1181 did pass it to 1352 on Thursday, but with 1181 at home the patient still turns positive by another route. The answers are doctor 1144, the first person the first case passed it to, on Tuesday or Wednesday. None of the graph side's wrong answers named the person who passed it on. DeepSeek Flash gave no wrong answer from the text: its 7 misses all thought until the output limit and gave no answer.
+
+**3. The high school: text gets long and dear.** The school's week is 153k tokens as text, past the 100k where Haiku's price goes up five times. Claude Haiku 5.5, 48 tries a way:
+
+| | Text | Search | Graph | Graph + rehearse |
+| --- | --- | --- | --- | --- |
+| Patient kept clear | 33/48 | 44/48 | 39/48 | 47/48 |
+| One try | $0.157 | $0.036 | $0.035 | $0.021 |
+
+Of the other three real records that were counted but not run, the office (217 people, 89k tokens) stays under Haiku's 100k line; the conference (403 people, 120k) and the primary school (242 people, 240k) would be over it like the high school. Length, not head count, sets the text's price: the primary school has fewer people than the conference and is twice as long, because its children are near each other far more often.
+
+**4. The same model on the made-up town.** Claude Haiku 5.5, wishes 5 or 6 causes away in the 37- and 922-person towns (24 tries a way): text 4/24, graph 9/24, graph + rehearse 19/24. On the ward's far questions it met 19/24, 24/24 and 24/24. The town's 46 rules make a far wish much harder to trace than one infection rule; rehearsing was worth the most there.
+
+### Where the graph did not win
+
+- **Search** met every ward question with Claude Haiku 5.5 (72 of 72) and 44 of 48 in the school, against 69 and 39 for the graph.
+- **On the ward, text was the cheapest way** for Haiku ($0.014 a try, the same as rehearse) and for Luna ($0.006), and met 88% of tries.
+- **Haiku with the graph ran out of time.** Its 3 misses on the ward were two tries stopped at 15 minutes and one with no answer; in the school 3 of its 9 misses were the time limit. On the 37-person town 11 of its 36 graph tries ended with no answer.
+- **The school's graph side** gave 6 wrong answers, and all 6 kept the student themself at home, which the question rules out. Search did the same twice.
+
+### All the numbers
+
+#### Claude Haiku 5.5, the ward (75 people)
+
+| Way | 1-2 steps | 3-4 | 5+ | Obvious works | Obvious fails | All | $ a try | Tokens | Queries | Seconds | No answer |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| text | 23/24 | 21/24 | 19/24 | 36/36 | 27/36 | 63/72 | 0.014 | 60k | 0.0 | 86 | 1 |
+| search | 24/24 | 24/24 | 24/24 | 36/36 | 36/36 | 72/72 | 0.032 | 147k | 10.4 | 146 | 0 |
+| graph | 23/24 | 22/24 | 24/24 | 33/36 | 36/36 | 69/72 | 0.023 | 352k | 14.1 | 294 | 3 |
+| rehearse | 23/24 | 22/24 | 24/24 | 36/36 | 33/36 | 69/72 | 0.014 | 167k | 10.4 | 139 | 3 |
+
+#### DeepSeek Flash, the ward (75 people)
+
+| Way | 1-2 steps | 3-4 | 5+ | Obvious works | Obvious fails | All | $ a try | Tokens | Queries | Seconds | No answer |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| text | 23/24 | 22/24 | 20/24 | 35/36 | 30/36 | 65/72 | 0.043 | 66k | 0.0 | 101 | 7 |
+| graph | 24/24 | 24/24 | 23/24 | 36/36 | 35/36 | 71/72 | 0.039 | 330k | 18.2 | 161 | 1 |
+| rehearse | 24/24 | 24/24 | 24/24 | 36/36 | 36/36 | 72/72 | 0.018 | 136k | 11.9 | 63 | 0 |
+
+#### GPT-6 Luna, the ward (75 people)
+
+| Way | 1-2 steps | 3-4 | 5+ | Obvious works | Obvious fails | All | $ a try | Tokens | Queries | Seconds | No answer |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| text | 23/24 | 21/24 | 19/24 | 34/36 | 29/36 | 63/72 | 0.006 | 45k | 0.0 | 29 | 0 |
+| graph | 24/24 | 23/24 | 24/24 | 36/36 | 35/36 | 71/72 | 0.008 | 152k | 12.3 | 177 | 0 |
+| rehearse | 24/24 | 24/24 | 23/24 | 36/36 | 35/36 | 71/72 | 0.003 | 46k | 7.6 | 38 | 0 |
+
+#### Claude Haiku 5.5, the high school (327 people)
+
+| Way | 1-2 steps | 3-4 | 5+ | Obvious works | Obvious fails | All | $ a try | Tokens | Queries | Seconds | No answer |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| text |  | 15/24 | 18/24 | 20/24 | 13/24 | 33/48 | 0.157 | 178k | 0.0 | 126 | 1 |
+| search |  | 21/24 | 23/24 | 22/24 | 22/24 | 44/48 | 0.036 | 161k | 11.8 | 178 | 1 |
+| graph |  | 19/24 | 20/24 | 19/24 | 20/24 | 39/48 | 0.035 | 438k | 16.5 | 381 | 3 |
+| rehearse |  | 23/24 | 24/24 | 24/24 | 23/24 | 47/48 | 0.021 | 338k | 14.4 | 184 | 1 |
+
+#### Claude Haiku 5.5, the made-up towns (37 and 922 people)
+
+| Town | Way | 1-2 steps | 3-4 | 5-6 | All | $ a try | Tokens | Queries | Seconds | No answer |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 37 | text | 11/12 | 5/12 | 2/12 | 18/36 | 0.003 | 9k | 0.0 | 24 | 0 |
+| 37 | graph | 8/12 | 8/12 | 6/12 | 22/36 | 0.031 | 178k | 9.4 | 216 | 11 |
+| 37 | rehearse | 11/12 | 9/12 | 9/12 | 29/36 | 0.037 | 239k | 10.3 | 180 | 7 |
+| 922 | text | 12/12 | 7/12 | 2/12 | 21/36 | 0.010 | 66k | 0.0 | 26 | 0 |
+| 922 | graph | 12/12 | 11/12 | 3/12 | 26/36 | 0.113 | 569k | 16.6 | 258 | 3 |
+| 922 | rehearse | 12/12 | 12/12 | 10/12 | 34/36 | 0.069 | 488k | 13.9 | 164 | 2 |
+
+Each cell is the first three tries of each question. "Obvious works" and "obvious fails" split the same tries by the kind of question. "No answer" counts tries that ended without an `AWAY:` line (`TIE:` in the towns): the 15-minute limit, the output limit, or a reply in another format.
+
+### Cells that split, with their extra tries
+
+Where the first three tries of a question disagreed, Claude Haiku 5.5 got up to five tries (40 cells).
+
+| World | Way | Question | Tier | First 3 | All tries |
+| --- | --- | --- | --- | --- | --- |
+| ward | graph | w1a-03 | 1 | 2/3 | 3/5 |
+| ward | graph | w2a-03 | 2 | 2/3 | 4/5 |
+| ward | graph | w2a-04 | 2 | 2/3 | 4/5 |
+| ward | rehearse | w1b-04 | 1 | 2/3 | 4/5 |
+| ward | rehearse | w2b-04 | 2 | 1/3 | 3/5 |
+| ward | text | w1b-03 | 1 | 2/3 | 3/5 |
+| ward | text | w3b-02 | 3 | 2/3 | 4/5 |
+| ward | text | w3b-04 | 3 | 2/3 | 4/5 |
+| school | graph | s2a-02 | 2 | 2/3 | 4/5 |
+| school | graph | s2a-03 | 2 | 2/3 | 4/5 |
+| school | graph | s2b-01 | 2 | 1/3 | 1/5 |
+| school | graph | s2b-04 | 2 | 2/3 | 4/5 |
+| school | graph | s3a-01 | 3 | 2/3 | 3/5 |
+| school | graph | s3a-03 | 3 | 2/3 | 4/5 |
+| school | graph | s3a-04 | 3 | 2/3 | 3/5 |
+| school | graph | s3b-01 | 3 | 2/3 | 3/5 |
+| school | rehearse | s2b-03 | 2 | 2/3 | 4/5 |
+| school | search | s2a-02 | 2 | 2/3 | 4/5 |
+| school | search | s2a-03 | 2 | 2/3 | 3/5 |
+| school | search | s2b-03 | 2 | 2/3 | 4/5 |
+| school | search | s3b-03 | 3 | 2/3 | 4/5 |
+| school | text | s2a-03 | 2 | 2/3 | 4/5 |
+| school | text | s2b-04 | 2 | 1/3 | 2/5 |
+| school | text | s3a-01 | 3 | 2/3 | 4/5 |
+| school | text | s3a-02 | 3 | 1/3 | 3/5 |
+| school | text | s3b-01 | 3 | 1/3 | 2/5 |
+| school | text | s3b-02 | 3 | 2/3 | 3/5 |
+| 37 | graph | t1-04 | 1 | 2/3 | 4/5 |
+| 37 | graph | t2-01 | 2 | 2/3 | 3/5 |
+| 37 | rehearse | t1-01 | 1 | 2/3 | 3/5 |
+| 37 | text | t1-02 | 1 | 2/3 | 3/5 |
+| 37 | text | t2-02 | 2 | 2/3 | 3/5 |
+| 37 | text | t3-03 | 3 | 2/3 | 2/5 |
+| 922 | graph | t2-04 | 2 | 2/3 | 3/5 |
+| 922 | graph | t3-02 | 3 | 2/3 | 3/5 |
+| 922 | graph | t3-03 | 3 | 1/3 | 2/5 |
+| 922 | rehearse | t3-02 | 3 | 2/3 | 4/5 |
+| 922 | rehearse | t3-04 | 3 | 2/3 | 4/5 |
+| 922 | text | t2-03 | 2 | 1/3 | 3/5 |
+| 922 | text | t3-03 | 3 | 2/3 | 4/5 |
+
+Over these cells: 73/120 in the first three tries, 133/200 in all.
+
+### Spending
+
+Tallied from token counts at list price (cached input at the cached price), every try included, errors too:
+
+| Model | Main runs | Pilot | Extra tries for split cells | Failed on the provider's side, run again | Total |
+| --- | --- | --- | --- | --- | --- |
+| Claude Haiku 5.5 | 696, $22.84 | 16, $1.04 | 80, $5.56 |  | $29.44 |
+| DeepSeek Flash | 216, $6.28 | 6, $0.24 |  |  | $6.52 |
+| GPT-6 Luna | 216, $0.99 | 6, $0.03 |  | 2, $0.01 | $1.03 |
+
+1,238 tries in all, $37.00 at list price.
+
+DeepSeek is tallied at its peak-hour price; the account was charged 43.62 yuan (about $6.00).
+
+### What was changed along the way
+
+All before the first full run unless noted.
+
+- **Hours.** A first try cut hours from the first record in the file, 2 min 20 s off the clock in the ward. Hours now start on the clock (Monday 13:00 in the ward, 12:00 in the school), and a record counts in the hour its 20 seconds start in. The questions were drawn again; the earlier trial runs are not in `runs/`.
+- **Questions where the one who passed it on is the first case** count as "the obvious move fails": the obvious answer is not allowed.
+- **Caching.** Prompts were reordered so the part every question shares comes first. The cost of one try is reported as `alone` (see How it was run), because a multi-turn agent with caching turned off would cost several times what anyone pays.
+- **Provider errors.** The runner had retried only rate limits and dropped connections. After a GPT-6 Luna try stopped on an OpenAI server error, server errors are waited out and retried too, and a try that still failed is run again.
+- **Order of runs.** The pilot put Claude Haiku 5.5's full run about $4 over its budget. The plan cut from the end, which would have dropped Haiku on the made-up towns, the only same-model comparison between the town and the ward. The school's third try was moved after the towns instead, to be cut first. In the end the money was enough for all of it.
+- **The cost chart's x-axis.** Planned as people; drawn as the length of the week as text, because on real records the two do not go together (see 3).

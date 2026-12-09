@@ -181,3 +181,19 @@ body:has(#graph:not([hidden])) #corner2 { display: none; }
 #wishes form.live button[type=submit] { justify-self: start; border: 1px solid var(--red); color: var(--red); padding: 4px 16px; width: auto; display: inline-block; font-size: 15px; }
 
 body.watching #corner { visibility: hidden; }
+
+/* the door between the town and the ward: a slip of paper pinned in the corner */
+#door {
+  position: fixed; left: calc(2.2vw + 84px); top: 4.6vh; font: 15px var(--serif); color: var(--ink); text-decoration: none;
+  background: rgba(241,228,197,.9); padding: 3px 10px 4px; box-shadow: 0 2px 5px rgba(40,20,8,.35);
+}
+#door:hover { color: var(--red); }
+body.watching #door { visibility: hidden; }
+
+/* the ward */
+body.ward #wishes { max-height: 62vh; overflow: auto; bottom: 19vh; }
+body.ward #wishes .lead { margin: 10px 0 4px; }
+#rulesEdit .nums { display: grid; grid-template-columns: auto 90px; gap: 4px 10px; align-items: center; justify-content: start; font-size: 14px; margin: 4px 0 8px; }
+#rulesEdit input[type=number] { font: 14px var(--serif); color: var(--ink); background: #fbf4e3; border: 1px solid rgba(43,22,12,.3); padding: 2px 6px; width: 80px; }
+/* with the drawer open the ledge is narrow: keep the caption, put the buttons away until it closes */
+body.ward:has(#graph:not([hidden])) #actions { display: none; }

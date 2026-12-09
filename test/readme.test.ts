@@ -31,6 +31,7 @@ function rows(file: string, query: string): unknown[] {
 }
 
 test("the README has queries for town.rl", () => assert.ok(queries.filter((q) => q.file === "town.rl").length >= 3));
+test("the README has queries for ward.rl", () => assert.ok(queries.filter((q) => q.file === "ward.rl").length >= 3));
 
 for (const { file, query } of queries) {
   test(`README query on ${file}: ${query.slice(0, 70)}`, { skip: !existsSync(join(root, file)) && `${file} not built yet` }, () => {

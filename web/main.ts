@@ -584,7 +584,7 @@ initRulesEditor({
   const more = document.createElement("button"); more.className = "linkish"; more.textContent = "Show the numbers";
   const tbl = document.createElement("div"); tbl.className = "numbers"; tbl.hidden = true;
   more.onclick = () => { tbl.hidden = !tbl.hidden; more.textContent = tbl.hidden ? "Show the numbers" : "Hide the numbers"; };
-  const LABEL: Record<string, string> = { "gpt-6.2-sol": "GPT-6.2 Sol", "claude-sonnet-5-5": "Claude Sonnet 5.5", "deepseek-flash": "DeepSeek Flash" };
+  const LABEL: Record<string, string> = { "gpt-6.2-sol": "GPT-6.2 Sol", "claude-sonnet-5-5": "Claude Sonnet 5.5", "deepseek-flash": "DeepSeek Flash", "claude-haiku-5-5": "Claude Haiku 5.5", "gpt-6-luna": "GPT-6 Luna" };
   const render = () => {
     const towns = ["all", ...[...c.towns].sort((a, b) => a.people - b.people).map((t) => t.town)].filter((t) => t === "all" || c.cells.some((x) => x.model === model && x.town === t));
     if (!towns.includes(place)) place = "all";
@@ -647,7 +647,7 @@ document.getElementById("graphClose")!.onclick = () => { graphEl.hidden = true; 
 
 // ---------- watch an AI try: recorded runs of the matchmaker experiment, replayed on this stage
 let lastHands = new Map<string, { top: { x: number; y: number } }>();
-const MODEL_LABEL: Record<string, string> = { "gpt-6.2-sol": "GPT-6.2 Sol", "claude-sonnet-5-5": "Claude Sonnet 5.5", "deepseek-flash": "DeepSeek Flash" };
+const MODEL_LABEL: Record<string, string> = { "gpt-6.2-sol": "GPT-6.2 Sol", "claude-sonnet-5-5": "Claude Sonnet 5.5", "deepseek-flash": "DeepSeek Flash", "claude-haiku-5-5": "Claude Haiku 5.5", "gpt-6-luna": "GPT-6 Luna" };
 const ai = makeAI({
   byId,
   headOf: (a) => lastHands.get(a.id)?.top ?? { x: sx(a.x), y: sy(feetY(a) - 230) },

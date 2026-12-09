@@ -1,0 +1,446 @@
+{
+ "made": "2026-12-09",
+ "world": "school",
+ "rule": {
+  "seconds": 300,
+  "delay": 6
+ },
+ "about": "Keep which one person away for which one day, so that this person never turns positive? A move is one person and one calendar day (Monday from the first hour); all their contacts that day never happen and the week plays again by the rule. The index case and the person to keep clear may not be picked.",
+ "pool": {
+  "pairs": 18439,
+  "none": 8872,
+  "some": 9567,
+  "few": 6101,
+  "legalMoves": 1625,
+  "byTier": {
+   "1": {
+    "pairs": 5190,
+    "none": 3920,
+    "few": 1195,
+    "fewNaive": 901,
+    "fewNotNaive": 294
+   },
+   "2": {
+    "pairs": 9784,
+    "none": 4251,
+    "few": 3933,
+    "fewNaive": 2316,
+    "fewNotNaive": 1617
+   },
+   "3": {
+    "pairs": 3465,
+    "none": 701,
+    "few": 973,
+    "fewNaive": 474,
+    "fewNotNaive": 499
+   }
+  },
+  "cells": {
+   "2a": 4,
+   "2b": 4,
+   "3a": 4,
+   "3b": 4
+  }
+ },
+ "questions": [
+  {
+   "id": "s2a-01",
+   "world": "school",
+   "tier": 2,
+   "step": 4,
+   "naive": true,
+   "index": 151,
+   "indexRole": "MP",
+   "target": 908,
+   "targetRole": "MP*1",
+   "caught": 92,
+   "from": 387,
+   "works": [
+    "866 Mon",
+    "866 Tue",
+    "658 Tue",
+    "387 Fri"
+   ],
+   "chain": [
+    151,
+    866,
+    658,
+    387,
+    908
+   ]
+  },
+  {
+   "id": "s2a-02",
+   "world": "school",
+   "tier": 2,
+   "step": 4,
+   "naive": true,
+   "index": 694,
+   "indexRole": "MP",
+   "target": 391,
+   "targetRole": "MP*1",
+   "caught": 76,
+   "from": 908,
+   "works": [
+    "279 Wed",
+    "279 Thu",
+    "908 Thu"
+   ],
+   "chain": [
+    694,
+    638,
+    279,
+    908,
+    391
+   ]
+  },
+  {
+   "id": "s2a-03",
+   "world": "school",
+   "tier": 2,
+   "step": 4,
+   "naive": true,
+   "index": 1383,
+   "indexRole": "MP*2",
+   "target": 702,
+   "targetRole": "MP*1",
+   "caught": 52,
+   "from": 1518,
+   "works": [
+    "1359 Mon",
+    "1359 Tue",
+    "1518 Wed"
+   ],
+   "chain": [
+    1383,
+    1359,
+    1201,
+    1518,
+    702
+   ]
+  },
+  {
+   "id": "s2a-04",
+   "world": "school",
+   "tier": 2,
+   "step": 4,
+   "naive": true,
+   "index": 487,
+   "indexRole": "2BIO1",
+   "target": 170,
+   "targetRole": "2BIO3",
+   "caught": 93,
+   "from": 939,
+   "works": [
+    "939 Fri"
+   ],
+   "chain": [
+    487,
+    587,
+    494,
+    939,
+    170
+   ]
+  },
+  {
+   "id": "s2b-01",
+   "world": "school",
+   "tier": 2,
+   "step": 3,
+   "naive": false,
+   "index": 525,
+   "indexRole": "MP",
+   "target": 387,
+   "targetRole": "MP*1",
+   "caught": 94,
+   "from": 38,
+   "works": [
+    "866 Tue"
+   ],
+   "chain": [
+    525,
+    866,
+    38,
+    387
+   ]
+  },
+  {
+   "id": "s2b-02",
+   "world": "school",
+   "tier": 2,
+   "step": 4,
+   "naive": false,
+   "index": 14,
+   "indexRole": "PC*",
+   "target": 826,
+   "targetRole": "PC",
+   "caught": 69,
+   "from": 998,
+   "works": [
+    "254 Mon",
+    "254 Tue",
+    "9 Tue"
+   ],
+   "chain": [
+    14,
+    254,
+    9,
+    998,
+    826
+   ]
+  },
+  {
+   "id": "s2b-03",
+   "world": "school",
+   "tier": 2,
+   "step": 4,
+   "naive": false,
+   "index": 882,
+   "indexRole": "PC",
+   "target": 285,
+   "targetRole": "PC",
+   "caught": 96,
+   "from": 492,
+   "works": [
+    "826 Tue"
+   ],
+   "chain": [
+    882,
+    826,
+    232,
+    492,
+    285
+   ]
+  },
+  {
+   "id": "s2b-04",
+   "world": "school",
+   "tier": 2,
+   "step": 4,
+   "naive": false,
+   "index": 211,
+   "indexRole": "PC",
+   "target": 920,
+   "targetRole": "PSI*",
+   "caught": 94,
+   "from": 227,
+   "works": [
+    "194 Thu"
+   ],
+   "chain": [
+    211,
+    15,
+    194,
+    227,
+    920
+   ]
+  },
+  {
+   "id": "s3a-01",
+   "world": "school",
+   "tier": 3,
+   "step": 5,
+   "naive": true,
+   "index": 171,
+   "indexRole": "2BIO2",
+   "target": 205,
+   "targetRole": "2BIO3",
+   "caught": 76,
+   "from": 106,
+   "works": [
+    "106 Thu"
+   ],
+   "chain": [
+    171,
+    132,
+    240,
+    117,
+    106,
+    205
+   ]
+  },
+  {
+   "id": "s3a-02",
+   "world": "school",
+   "tier": 3,
+   "step": 5,
+   "naive": true,
+   "index": 80,
+   "indexRole": "PC",
+   "target": 227,
+   "targetRole": "PSI*",
+   "caught": 75,
+   "from": 194,
+   "works": [
+    "285 Mon",
+    "285 Tue",
+    "194 Thu"
+   ],
+   "chain": [
+    80,
+    285,
+    253,
+    743,
+    194,
+    227
+   ]
+  },
+  {
+   "id": "s3a-03",
+   "world": "school",
+   "tier": 3,
+   "step": 5,
+   "naive": true,
+   "index": 63,
+   "indexRole": "2BIO3",
+   "target": 374,
+   "targetRole": "2BIO3",
+   "caught": 94,
+   "from": 346,
+   "works": [
+    "425 Thu",
+    "346 Thu",
+    "346 Fri"
+   ],
+   "chain": [
+    63,
+    199,
+    649,
+    425,
+    346,
+    374
+   ]
+  },
+  {
+   "id": "s3a-04",
+   "world": "school",
+   "tier": 3,
+   "step": 5,
+   "naive": true,
+   "index": 257,
+   "indexRole": "2BIO2",
+   "target": 28,
+   "targetRole": "2BIO1",
+   "caught": 94,
+   "from": 226,
+   "works": [
+    "61 Tue",
+    "226 Thu",
+    "226 Fri"
+   ],
+   "chain": [
+    257,
+    61,
+    464,
+    160,
+    226,
+    28
+   ]
+  },
+  {
+   "id": "s3b-01",
+   "world": "school",
+   "tier": 3,
+   "step": 6,
+   "naive": false,
+   "index": 677,
+   "indexRole": "2BIO1",
+   "target": 464,
+   "targetRole": "2BIO2",
+   "caught": 93,
+   "from": 61,
+   "works": [
+    "65 Mon",
+    "65 Tue",
+    "147 Tue",
+    "147 Wed"
+   ],
+   "chain": [
+    677,
+    65,
+    147,
+    884,
+    226,
+    61,
+    464
+   ]
+  },
+  {
+   "id": "s3b-02",
+   "world": "school",
+   "tier": 3,
+   "step": 5,
+   "naive": false,
+   "index": 173,
+   "indexRole": "2BIO2",
+   "target": 339,
+   "targetRole": "2BIO2",
+   "caught": 74,
+   "from": 884,
+   "works": [
+    "27 Tue",
+    "477 Wed"
+   ],
+   "chain": [
+    173,
+    27,
+    477,
+    3,
+    884,
+    339
+   ]
+  },
+  {
+   "id": "s3b-03",
+   "world": "school",
+   "tier": 3,
+   "step": 5,
+   "naive": false,
+   "index": 871,
+   "indexRole": "2BIO3",
+   "target": 884,
+   "targetRole": "2BIO2",
+   "caught": 50,
+   "from": 3,
+   "works": [
+    "720 Mon",
+    "720 Tue"
+   ],
+   "chain": [
+    871,
+    720,
+    61,
+    184,
+    3,
+    884
+   ]
+  },
+  {
+   "id": "s3b-04",
+   "world": "school",
+   "tier": 3,
+   "step": 5,
+   "naive": false,
+   "index": 601,
+   "indexRole": "PC",
+   "target": 843,
+   "targetRole": "PC*",
+   "caught": 99,
+   "from": 621,
+   "works": [
+    "492 Tue",
+    "492 Wed",
+    "276 Wed",
+    "276 Thu"
+   ],
+   "chain": [
+    601,
+    89,
+    492,
+    276,
+    621,
+    843
+   ]
+  }
+ ]
+}

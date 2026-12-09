@@ -12,19 +12,34 @@ export const provider = (model: string) =>
   model.startsWith("claude-") ? "anthropic" : model.startsWith("deepseek-") ? "deepseek" : "openai";
 export const KEY: Record<string, string> = { openai: "OPENAI_API_KEY", anthropic: "ANTHROPIC_API_KEY", deepseek: "DEEPSEEK_API_KEY" };
 
-// US dollars per million tokens, from each provider's price page on 2026-12-01.
-// DeepSeek is billed at its peak-hour rate throughout, so the tally never runs low.
-export const PRICE: Record<string, { input: number; cached: number; cacheWrite: number; output: number }> = {
+// US dollars per million tokens, from each provider's price page (2026-12-01; Claude Haiku 5.5 and GPT-6 Luna on
+// 2026-12-09). DeepSeek is billed at its peak-hour rate throughout, so the tally never runs low.
+// `over`: a request whose prompt is longer than `tokens` is priced at these rates instead (Claude Haiku 5.5).
+type Rates = { input: number; cached: number; cacheWrite: number; output: number };
+export const PRICE: Record<string, Rates & { over?: Rates & { tokens: number } }> = {
   "gpt-6.2-sol": { input: 2, cached: 0.1, cacheWrite: 2, output: 10 },
+  "gpt-6-luna": { input: 0.1, cached: 0.01, cacheWrite: 0.1, output: 0.5 },
   "claude-sonnet-5-5": { input: 2, cached: 0.1, cacheWrite: 2.5, output: 10 },
   "claude-opus-5-5": { input: 4, cached: 0.2, cacheWrite: 5, output: 20 },
+  "claude-haiku-5-5": { input: 0.1, cached: 0.01, cacheWrite: 0.125, output: 0.5, over: { tokens: 100000, input: 0.5, cached: 0.05, cacheWrite: 0.625, output: 2.5 } },
   "deepseek-flash": { input: 0.3, cached: 0.006, cacheWrite: 0.3, output: 1.2 },
 };
-// `input` counts every prompt token, cached or not; `cached` is the part read from cache, `cacheWrite` the part written to it.
-export function cost(model: string, u: Usage) {
+const rates = (model: string, u: Usage): Rates => {
   const p = PRICE[model];
   if (!p) throw new Error(`no price for ${model}`);
+  return p.over && u.input > p.over.tokens ? p.over : p;
+};
+// The cost of one request. `input` counts every prompt token, cached or not; `cached` is the part read from cache,
+// `cacheWrite` the part written to it. (Summed usage of several requests is priced right only without `over`.)
+export function cost(model: string, u: Usage) {
+  const p = rates(model, u);
   return ((u.input - u.cached - u.cacheWrite) * p.input + u.cached * p.cached + u.cacheWrite * p.cacheWrite + u.output * p.output) / 1e6;
+}
+// The same request at list price with no cache discount: what is reported as "a try costs", the same whichever
+// order the tries ran in.
+export function listCost(model: string, u: Usage) {
+  const p = rates(model, u);
+  return (u.input * p.input + u.output * p.output) / 1e6;
 }
 
 const sleep = (ms: number, signal?: AbortSignal) => new Promise<void>((ok, fail) => {
@@ -41,7 +56,7 @@ async function retrying<T>(f: () => Promise<T>, signal: AbortSignal, onWait: () 
       if (signal.aborted) throw e;
       const status = e?.status ?? e?.statusCode;
       const transient = status === 429 || status === 408 || status === 409 || status === 529 || (status >= 500 && status < 600) ||
-        /ECONNRESET|ETIMEDOUT|socket hang up|fetch failed|terminated|overloaded|Connection error/i.test(String(e?.message));
+        /ECONNRESET|ETIMEDOUT|socket hang up|fetch failed|terminated|overloaded|Connection error|An error occurred while processing your request|server_error|Internal server error|Service Unavailable|Bad Gateway/i.test(String(e?.message));
       if (!transient || attempt >= 8) throw e;
       const after = Number(e?.headers?.get?.("retry-after") ?? e?.headers?.["retry-after"]);
       onWait();

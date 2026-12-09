@@ -15,17 +15,17 @@ const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&l
 
 export function lineChart(o: {
   series: Series[]; width?: number; height?: number;
-  x: (v: number) => number; xTicks: { v: number; label: string }[];
+  x: (v: number) => number; xTicks: { v: number; label: string; dy?: number }[];
   yMax: number; yTicks: { v: number; label: string }[];
   note?: { x: number; label: string };
 }) {
-  const W = o.width ?? 500, H = o.height ?? 230, L = 44, R = 118, T = 12, B = 30;
+  const W = o.width ?? 500, H = o.height ?? 230, L = 44, R = 118, T = 12, B = o.xTicks.some((t) => t.dy) ? 42 : 30;
   const px = (v: number) => L + o.x(v) * (W - L - R);
   const py = (v: number) => T + (1 - v / o.yMax) * (H - T - B);
   const parts: string[] = [];
   // recessive grid and axes
   for (const t of o.yTicks) parts.push(`<line x1="${L}" x2="${W - R}" y1="${py(t.v)}" y2="${py(t.v)}" stroke="rgba(43,22,12,.12)"/><text x="${L - 6}" y="${py(t.v) + 4}" text-anchor="end" class="tick">${esc(t.label)}</text>`);
-  for (const t of o.xTicks) parts.push(`<text x="${px(t.v)}" y="${H - 10}" text-anchor="middle" class="tick">${esc(t.label)}</text>`);
+  for (const t of o.xTicks) parts.push(`<text x="${px(t.v)}" y="${H - B + 20 + (t.dy ?? 0)}" text-anchor="middle" class="tick">${esc(t.label)}</text>`);
   parts.push(`<line x1="${L}" x2="${W - R}" y1="${H - B}" y2="${H - B}" stroke="rgba(43,22,12,.45)"/>`);
   if (o.note) {
     const x = px(o.note.x);

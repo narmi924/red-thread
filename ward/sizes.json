@@ -1,0 +1,86 @@
+{
+ "about": "How long each world is when written out whole for the text way in (the prompt of one try), counted with the Claude Haiku 5.5 token counter on 2026-12-09. Made-up towns: tools/lib/brief.ts. Real contact records: hourly pair totals written the same way as the ward (tools/lib/wardbrief.ts); the last three were counted only, never run.",
+ "worlds": [
+  {
+   "name": "town:37",
+   "kind": "town",
+   "people": 37,
+   "contacts": null,
+   "chars": 10007,
+   "tokens": 4127,
+   "source": null
+  },
+  {
+   "name": "town:326",
+   "kind": "town",
+   "people": 326,
+   "contacts": null,
+   "chars": 48525,
+   "tokens": 22402,
+   "source": null
+  },
+  {
+   "name": "town:922",
+   "kind": "town",
+   "people": 922,
+   "contacts": null,
+   "chars": 131680,
+   "tokens": 61707,
+   "source": null
+  },
+  {
+   "name": "town:2000",
+   "kind": "town",
+   "people": 2019,
+   "contacts": null,
+   "chars": 293211,
+   "tokens": 141240,
+   "source": null
+  },
+  {
+   "name": "ward",
+   "kind": "run",
+   "people": 75,
+   "contacts": 4305,
+   "chars": 66519,
+   "tokens": 41620,
+   "source": "SocioPatterns, Hospital ward dynamic contact network. Vanhems et al., PLoS ONE 8(9): e73970 (2013). CC BY-NC-SA"
+  },
+  {
+   "name": "school",
+   "kind": "run",
+   "people": 327,
+   "contacts": 20471,
+   "chars": 258664,
+   "tokens": 153331,
+   "source": "SocioPatterns, High school contact and friendship networks. Mastrandrea, Fournet and Barrat, PLoS ONE 10(9): e0136497 (2015)"
+  },
+  {
+   "name": "primary school (Lyon, 2009)",
+   "kind": "counted",
+   "people": 242,
+   "contacts": 26353,
+   "chars": 379841,
+   "tokens": 239984,
+   "source": "SocioPatterns, Primary school temporal network data. Stehle et al., PLoS ONE 6(8): e23176 (2011). CC BY-NC-SA"
+  },
+  {
+   "name": "office (France, 2015)",
+   "kind": "counted",
+   "people": 217,
+   "contacts": 11925,
+   "chars": 151016,
+   "tokens": 88645,
+   "source": "SocioPatterns, Contacts in a workplace, 2nd deployment. Genois and Barrat, EPJ Data Science 7, 11 (2018). CC0"
+  },
+  {
+   "name": "conference (Nice, 2009)",
+   "kind": "counted",
+   "people": 403,
+   "contacts": 12973,
+   "chars": 190064,
+   "tokens": 120281,
+   "source": "SocioPatterns, SFHH conference data set. Genois and Barrat, EPJ Data Science 7, 11 (2018). CC0"
+  }
+ ]
+}

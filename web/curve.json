@@ -1,5 +1,5 @@
 {
- "made": "2026-12-01",
+ "made": "2026-12-09",
  "tiers": [
   "1-2 steps",
   "3-4 steps",
@@ -29,6 +29,198 @@
   }
  ],
  "cells": [
+  {
+   "model": "claude-haiku-5-5",
+   "cond": "text",
+   "town": "37",
+   "people": 37,
+   "met": 18,
+   "n": 36,
+   "tiers": [
+    {
+     "met": 11,
+     "n": 12
+    },
+    {
+     "met": 5,
+     "n": 12
+    },
+    {
+     "met": 2,
+     "n": 12
+    },
+    {
+     "met": 0,
+     "n": 0
+    }
+   ],
+   "cost": 0.002449722222222223,
+   "tokens": 8879.527777777777,
+   "seconds": 24.194444444444443,
+   "queries": 0,
+   "timeouts": 0,
+   "noAnswer": 0
+  },
+  {
+   "model": "claude-haiku-5-5",
+   "cond": "graph",
+   "town": "37",
+   "people": 37,
+   "met": 22,
+   "n": 36,
+   "tiers": [
+    {
+     "met": 8,
+     "n": 12
+    },
+    {
+     "met": 8,
+     "n": 12
+    },
+    {
+     "met": 6,
+     "n": 12
+    },
+    {
+     "met": 0,
+     "n": 0
+    }
+   ],
+   "cost": 0.030956944444444443,
+   "tokens": 177621.75,
+   "seconds": 216.11111111111111,
+   "queries": 9.38888888888889,
+   "timeouts": 0,
+   "noAnswer": 11
+  },
+  {
+   "model": "claude-haiku-5-5",
+   "cond": "rehearse",
+   "town": "37",
+   "people": 37,
+   "met": 29,
+   "n": 36,
+   "tiers": [
+    {
+     "met": 11,
+     "n": 12
+    },
+    {
+     "met": 9,
+     "n": 12
+    },
+    {
+     "met": 9,
+     "n": 12
+    },
+    {
+     "met": 0,
+     "n": 0
+    }
+   ],
+   "cost": 0.036604444444444446,
+   "tokens": 238715.11111111112,
+   "seconds": 179.63888888888889,
+   "queries": 10.333333333333334,
+   "timeouts": 0,
+   "noAnswer": 7
+  },
+  {
+   "model": "claude-haiku-5-5",
+   "cond": "text",
+   "town": "922",
+   "people": 922,
+   "met": 21,
+   "n": 36,
+   "tiers": [
+    {
+     "met": 12,
+     "n": 12
+    },
+    {
+     "met": 7,
+     "n": 12
+    },
+    {
+     "met": 2,
+     "n": 12
+    },
+    {
+     "met": 0,
+     "n": 0
+    }
+   ],
+   "cost": 0.003551944444444445,
+   "tokens": 66410.58333333333,
+   "seconds": 25.77777777777778,
+   "queries": 0,
+   "timeouts": 0,
+   "noAnswer": 0
+  },
+  {
+   "model": "claude-haiku-5-5",
+   "cond": "rehearse",
+   "town": "922",
+   "people": 922,
+   "met": 34,
+   "n": 36,
+   "tiers": [
+    {
+     "met": 12,
+     "n": 12
+    },
+    {
+     "met": 12,
+     "n": 12
+    },
+    {
+     "met": 10,
+     "n": 12
+    },
+    {
+     "met": 0,
+     "n": 0
+    }
+   ],
+   "cost": 0.06871972222222222,
+   "tokens": 487769.77777777775,
+   "seconds": 163.97222222222223,
+   "queries": 13.944444444444445,
+   "timeouts": 0,
+   "noAnswer": 2
+  },
+  {
+   "model": "claude-haiku-5-5",
+   "cond": "graph",
+   "town": "922",
+   "people": 922,
+   "met": 26,
+   "n": 36,
+   "tiers": [
+    {
+     "met": 12,
+     "n": 12
+    },
+    {
+     "met": 11,
+     "n": 12
+    },
+    {
+     "met": 3,
+     "n": 12
+    },
+    {
+     "met": 0,
+     "n": 0
+    }
+   ],
+   "cost": 0.11267805555555555,
+   "tokens": 568670.8055555555,
+   "seconds": 257.9166666666667,
+   "queries": 16.61111111111111,
+   "timeouts": 1,
+   "noAnswer": 3
+  },
   {
    "model": "claude-sonnet-5-5",
    "cond": "text",
@@ -863,9 +1055,11 @@
   }
  ],
  "spend": {
+  "claude-haiku-5-5": 29.44,
   "claude-sonnet-5-5": 51.5,
-  "deepseek-flash": 19.23,
+  "deepseek-flash": 25.75,
+  "gpt-6-luna": 1.03,
   "gpt-6.2-sol": 57.09
  },
- "runs": 1299
+ "runs": 2537
 }

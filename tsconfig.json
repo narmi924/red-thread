@@ -10,5 +10,5 @@
     "skipLibCheck": true,
     "types": ["node"]
   },
-  "include": ["engine", "stage", "web", "tools", "test"]
+  "include": ["engine", "stage", "web", "tools", "test", "ward"]
 }
