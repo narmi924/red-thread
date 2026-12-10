@@ -2,6 +2,10 @@
 
 When does an AI agent do better with a graph than with the same facts as text, and what does it cost? This file has the method, every number, and where the graph did not win, first for the made-up town and then, under [The ward](#the-ward), for a real hospital ward. [Rehearsal without the graph](#rehearsal-without-the-graph) asks whether the graph or the rehearsal did the work, and [By question](#by-question) counts the main results by question instead of by try. The README has the short version.
 
+## Counting the tries
+
+Every try is a `Run` node in `runs.rl`: 2,864 in all, 184 of them pilots (`relate --load runs.rl "MATCH (r:Run) RETURN r.pilot AS pilot, count(*) AS tries"`). The three spending tables below bill 2,925 tries (1,299 under the town, 1,238 under the ward, 388 under rehearsal without the graph). The 61 not in `runs.rl` are 52 on the town's discarded first goals and checks, 7 DeepSeek tries cut off when its budget ran out, and 2 that failed on the provider's side and were run again; all of them are in `runs/`. Result tables count the first three tries of each wish or question (two for GPT-6.2 Sol in rehearsal without the graph), so one that split and got extra tries weighs the same as the rest.
+
 ## The task
 
 The town plays a twelve-day season by 46 rules, each one Cypher query. Before the season, the agent may tie one red thread between two people. It gets a wish ("the boatyard burns down", "Granny Lu lives through the season") and must name the pair whose thread makes the wish come true. The answer is checked by playing the season with that thread. There is no partial credit and no grader model.

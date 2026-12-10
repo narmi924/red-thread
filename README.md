@@ -18,16 +18,17 @@ Both pages run in your browser with no key and no sign-up. Each world is one Rel
    relate --load https://github.com/narmi924/red-thread/blob/main/ward.rl "MATCH path = (:Person {id: 1702})-[:CAUGHT_FROM*]->(:Person {index_case: true}) RETURN [n IN nodes(path) | n.id + ' ' + n.role] AS chain"
    ```
 
-**What 2,476 tries found.** Five models, four ways of handing them the world: as text, as searchable passages (Relate vector and full-text indexes), as a graph over Relate's MCP server, or as the graph plus a rehearsal on a copy. Which model ran which way is under [Results](#results).
+**What 2,864 tries found.** Five models, four ways of handing them the world: as text, as searchable passages (Relate vector and full-text indexes), as a graph over Relate's MCP server, or as the graph plus a rehearsal on a copy. Which model ran which way is under [Results](#results). Every try, pilots included, is in `runs.rl`; [how they are counted](EXPERIMENT.md#counting-the-tries).
 
 | | Text | Search | Graph | Graph + rehearse |
 | --- | --- | --- | --- | --- |
 | Town, wishes 5-6 causes away (GPT-6.2 Sol, four towns) | 18/48 | 17/48 | **36/48** | |
 | The same, in the two towns where rehearsal ran (37 and 922 people) | 6/24 | 4/24 | 14/24 | **24/24** |
-| Real ward, questions where the obvious answer is wrong (three models; search is Claude Haiku 5.5 only) | 86/108 | **36/36** | 106/108 | 104/108 |
+| Real ward, questions where the obvious answer is wrong (three models) | 86/108 | | **106/108** | 104/108 |
+| The same, Claude Haiku 5.5 only | 27/36 | **36/36** | **36/36** | 33/36 |
 | Real high school, 153k tokens as text (Claude Haiku 5.5) | 33/48, $0.157 a try | 44/48, $0.036 | 39/48, $0.035 | **47/48, $0.021** |
 
-**Is it the graph or the rehearsal?** 376 more tries on 10 December gave the same rehearse tool to the text and the search side. Each cell is without the rehearsal, then with it:
+**Is it the graph or the rehearsal?** 376 of those tries, run on 10 December, gave the same rehearse tool to the text and the search side. Each cell is without the rehearsal, then with it:
 
 | | Text | Search | Graph |
 | --- | --- | --- | --- |
