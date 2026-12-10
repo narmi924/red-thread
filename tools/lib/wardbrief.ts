@@ -54,6 +54,10 @@ export function questionText(w: World, q: Pick<Question, "index" | "target">, wi
   return `${head}${pos}\n${who[0].toUpperCase()}${who.slice(1)} to keep clear: ${q.target}.`;
 }
 
+// what a way with rehearsal is told on top of its own instructions
+export const REHEARSE_WARD = (w: World) =>
+  `You also have a rehearse tool. It plays the week again on a throwaway copy with one person kept away for one whole day, and tells you whether the ${WHO[w.name]} stays clear. You may rehearse at most 3 times; then give your answer.`;
+
 export const SYSTEM_WARD = {
   // the same for every question, so it can be cached
   text: (w: World, rule: Params = RULE) => `${task(w, rule)}\n\nPEOPLE (id role)\n${peopleText(w)}\n\nCONTACTS (by hour; a-b seconds)\n${contactsText(w)}`,
@@ -64,8 +68,7 @@ export const SYSTEM_WARD = {
     `${task(w, rule)}\n\nThe people, every contact and who turned positive when are in a graph in a Relate database you can query with Cypher (read-only): ` +
     "Person nodes (id, role, positive_t = the hour they turned positive in the week as it happened, null if never; index_case), and CONTACT relationships (t, day, at, seconds), one per pair per hour, stored once with the lower id first, so match them without a direction: (a)-[c:CONTACT]-(b). " +
     "A Rule node holds the rule as Cypher (r.query) with a plain description (r.about). Use get_schema first.",
-  rehearse: (w: World, rule: Params = RULE) =>
-    `${SYSTEM_WARD.graph(w, rule)}\n\nYou also have a rehearse tool. It plays the week again on a throwaway copy with one person kept away for one whole day, and tells you whether the ${WHO[w.name]} stays clear. You may rehearse at most 3 times; then give your answer.`,
+  rehearse: (w: World, rule: Params = RULE) => `${SYSTEM_WARD.graph(w, rule)}\n\n${REHEARSE_WARD(w)}`,
 };
 
 // The search way: one passage per person per day, one for the rule, one for who turned positive when.

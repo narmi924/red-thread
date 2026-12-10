@@ -1,6 +1,6 @@
 // What the agent is told: the task, and (for the text and search conditions) the town written out as prose.
 import { rules } from "./town.ts";
-export { TASK, goalMessage, SYSTEM, parseTie } from "./prompts.ts";
+export { TASK, goalMessage, SYSTEM, REHEARSE, parseTie } from "./prompts.ts";
 
 // The town as prose, section by section. The text condition gets all of it at once; the search condition gets
 // the same lines as separate passages.

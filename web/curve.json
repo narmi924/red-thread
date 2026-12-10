@@ -1,5 +1,5 @@
 {
- "made": "2026-12-09",
+ "made": "2026-12-10",
  "tiers": [
   "1-2 steps",
   "3-4 steps",
@@ -1055,11 +1055,11 @@
   }
  ],
  "spend": {
-  "claude-haiku-5-5": 29.44,
+  "claude-haiku-5-5": 35.54,
   "claude-sonnet-5-5": 51.5,
   "deepseek-flash": 25.75,
-  "gpt-6-luna": 1.03,
-  "gpt-6.2-sol": 57.09
+  "gpt-6-luna": 1.22,
+  "gpt-6.2-sol": 59.99
  },
- "runs": 2537
+ "runs": 2925
 }

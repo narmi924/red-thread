@@ -6,17 +6,22 @@
 //   graph     the world as a graph, served read-only by Relate's own MCP server (rules included, as Cypher)
 //   rehearse  graph, plus a tool that plays it again on a throwaway copy with one change (at most 3 times)
 //
+// and, to tell the graph's share from the rehearsal's (12-10), the same rehearse tool without the graph:
+//
+//   text-rehearse    text, plus the rehearse tool
+//   search-rehearse  search, plus the rehearse tool
+//
 // Every answer is played out and counts only if it works: in the town, the season with the agent's thread must make
 // the wish come true; in the ward, the week with the agent's person kept away for a day must keep the patient clear.
 //
 //   node --env-file=.env tools/experiment.ts --plan pilot            run a plan (see PLANS), skipping runs already on disk
 //   node --env-file=.env tools/experiment.ts --plan pilot --dry      list what would run and what it would cost
-//   options: --lanes openai=8,anthropic=4,deepseek=8   --only <model>
+//   options: --lanes openai=8,anthropic=4,deepseek=8   --only <model>   --reps 1 (only that round of the plan)
 //
 // Each run is written to runs/<model>.jsonl the moment it ends. Runs stop after 15 minutes ("timeout": no answer,
 // counted as a miss). Spending is tallied from token counts at list prices and capped per provider (CAP, and the
 // lower caps in .cache/caps.json).
-import { appendFileSync, existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
+import { appendFileSync, existsSync, mkdirSync, readFileSync, readdirSync, renameSync, writeFileSync } from "node:fs";
 import { execFile, execFileSync } from "node:child_process";
 import { join } from "node:path";
 import { Client } from "@modelcontextprotocol/sdk/client/index.js";
@@ -24,27 +29,31 @@ import { StdioClientTransport } from "@modelcontextprotocol/sdk/client/stdio.js"
 import { root, loadSeed, arg, flag, rules } from "./lib/town.ts";
 import { meetsAny, CLASSIC, type Goal } from "./lib/goals.ts";
 import { loadGoals } from "./lib/goalfile.ts";
-import { SYSTEM, goalMessage, townAsText, parseTie } from "./lib/brief.ts";
+import { SYSTEM, REHEARSE, goalMessage, townAsText, parseTie } from "./lib/brief.ts";
 import { ask, cost, listCost, provider, KEY, type Tool, type Usage } from "./lib/models.ts";
 import { season, changes } from "./lib/plays.ts";
 import { openSearch } from "./lib/search.ts";
 import { readWorld } from "../ward/read.ts";
 import { DAYS } from "../engine/contacts.ts";
-import { SYSTEM_WARD, questionText, parseAway } from "./lib/wardbrief.ts";
+import { SYSTEM_WARD, REHEARSE_WARD, questionText, parseAway } from "./lib/wardbrief.ts";
 import type { Question } from "./lib/wardgoals.ts";
 
 // Hard ceilings per provider, in the tally's dollars since 12-01 (the tally counts every run in runs/ plus BEFORE).
 // 12-09: what was on the books then plus what the ward chapter may spend (OpenAI 4.5, Anthropic 34); DeepSeek is
 // stopped by its real balance instead (below 8 CNY). Lower caps can be set while a plan runs, in .cache/caps.json.
-export const CAP: Record<string, number> = { openai: 63.0, anthropic: 87.1, deepseek: 40 };
+// 12-10: rehearsal without the graph may spend 9.5 more on Anthropic (82.55 on the books that morning); OpenAI stays
+// at 63.0, which leaves 3.4 for it; DeepSeek is not run.
+export const CAP: Record<string, number> = { openai: 63.0, anthropic: 92.0, deepseek: 40 };
 // spent outside runs/: the three one-off checks of 12-01 and the first bench test (rounded up)
 // plus the runs in flight when a runner was stopped by hand on 12-01 evening (not written down; estimated)
-const BEFORE: Record<string, number> = { openai: 1.5, anthropic: 1.6, deepseek: 1.1 };
+// plus the README's report card of 12-10 (npm run bench --cond all on the ward, Claude Haiku 5.5: $0.59 billed)
+const BEFORE: Record<string, number> = { openai: 1.5, anthropic: 2.2, deepseek: 1.1 };
 const LIMIT_MS = 15 * 60 * 1000;
 const RELATE = process.env.RELATE_BIN ?? "relate";
 const RUNS = join(root, "runs");
 
-export type Cond = "text" | "search" | "graph" | "rehearse";
+export type Cond = "text" | "search" | "graph" | "rehearse" | "text-rehearse" | "search-rehearse";
+const rehearses = (c: Cond) => c.endsWith("rehearse");
 // out: where the record goes (runs/<model>.jsonl unless given; npm run bench writes elsewhere)
 export type Cell = { plan: string; model: string; cond: Cond; town: string; goal: Goal | Question; rep: number; out?: string };
 const SOL = "gpt-6.2-sol", SONNET = "claude-sonnet-5-5", DEEPSEEK = "deepseek-flash", HAIKU = "claude-haiku-5-5", LUNA = "gpt-6-luna";
@@ -114,6 +123,23 @@ function cells(plan: string): Cell[] {
     case "ward-flash-3": addWard([DEEPSEEK], W3, "ward", [3], hardFirst); break;
     case "ward-luna-3": addWard([LUNA], W3, "ward", [3], hardFirst); break;
     case "town-haiku": add([HAIKU], ["text", "graph", "rehearse"], ["37", "922"], "generated", 3); break;
+    // ---- 12-10: the rehearse tool without the graph
+    case "alone-pilot": {
+      addWard([HAIKU], ["text-rehearse", "search-rehearse"], "ward", [1], (q) => q.filter((x) => x.id === "w2a-01" || x.id === "w3b-01"));
+      addWard([LUNA], ["text-rehearse"], "ward", [1], (q) => q.filter((x) => x.id === "w2a-01" || x.id === "w3b-01"));
+      addWard([HAIKU], ["search-rehearse"], "school", [1], (q) => q.filter((x) => x.id === "s2a-01" || x.id === "s3b-01"));
+      add([HAIKU, SOL], ["text-rehearse"], ["37", "922"], "generated", 1, (g) => g.filter((x) => x.id === "t3-01"));
+      break;
+    }
+    case "ward-alone-haiku": addWard([HAIKU], ["text-rehearse", "search-rehearse"], "ward", [1, 2, 3], hardFirst); break;
+    case "ward-alone-luna": addWard([LUNA], ["text-rehearse"], "ward", [1, 2, 3], hardFirst); break;
+    case "school-alone-haiku": addWard([HAIKU], ["search-rehearse"], "school", [1, 2, 3], hardFirst); break;
+    // the school's week is 153k tokens as text, so this is the dearest cell: run last, one whole round of questions at a time
+    case "school-alone-haiku-text": addWard([HAIKU], ["text-rehearse"], "school", [1, 2, 3], hardFirst); break;
+    case "town-alone-haiku": add([HAIKU], ["text-rehearse"], ["37", "922"], "generated", 3, hardest2); break;
+    // the wishes 5 or 6 causes away only, two tries each: a try on the 922-person town costs about $0.25 and
+    // the account has room for 16
+    case "town-alone-sol": add([SOL], ["text-rehearse"], ["37", "922"], "generated", 2, (g) => g.filter((x) => x.tier === 3)); break;
     case "fill":
     case "haiku-fill": {
       // cells where the answers split: bring them to 10 tries (12-01), or Claude Haiku 5.5's to 5 (12-09)
@@ -156,9 +182,9 @@ const keyOf = (c: { plan: string; model: string; cond: string; town: string; goa
   `${isPilot(c.plan) ? c.plan : "main"}|${c.model}|${c.cond}|${c.town}|${typeof c.goal === "string" ? c.goal : c.goal.id}|${c.rep}`;
 
 // ---- the tools for each condition
-// board: a town's name, or "ward-<index case>" / "school-<index case>"
+// board: a town's name ("bench:<seed>:<streets>" too), or "ward-<index case>" / "school-<index case>"
 const boardOf = (board: string) => {
-  const f = join(root, ".cache", "boards", `${board}.rl`);
+  const f = join(root, ".cache", "boards", `${board.replace(/[^a-z0-9-]/gi, "_")}.rl`);
   if (!existsSync(f)) {
     mkdirSync(join(root, ".cache", "boards"), { recursive: true });
     const m = board.match(/^(ward|school)-(\d+)$/);
@@ -228,7 +254,9 @@ export function playAway(world: string, index: number, away: { person: number; d
         const j = JSON.parse(out);
         const r = { before: j.before, after: j.after, cases: j.cases };
         mkdirSync(join(root, ".cache", "ward-plays"), { recursive: true });
-        writeFileSync(file, JSON.stringify(r));
+        // written whole, then moved into place, so another runner never reads half a file
+        writeFileSync(`${file}.${process.pid}`, JSON.stringify(r));
+        try { renameSync(`${file}.${process.pid}`, file); } catch { /* another runner put the same week there first */ }
         ok(r);
       });
     };
@@ -256,7 +284,7 @@ function estimate(c: Cell, history: any[]) {
   const pool = real.length ? real : all;
   const same = pool.filter((r) => r.town === c.town);
   if (same.length) return same.reduce((s, r) => s + r.cost, 0) / same.length;
-  if (isWorld(c.town)) return provider(c.model) === "deepseek" ? 0.1 : c.town === "school" && c.cond === "text" ? 0.15 : 0.05;
+  if (isWorld(c.town)) return provider(c.model) === "deepseek" ? 0.1 : c.town === "school" && c.cond.startsWith("text") ? 0.15 : 0.05;
   const towns = pool.filter((r) => !isWorld(r.town));
   if (towns.length) {
     const near = [...new Set(towns.map((r) => r.town))].sort((a, b) => Math.abs(loadSeed(a).people.length - loadSeed(c.town).people.length) - Math.abs(loadSeed(b).people.length - loadSeed(c.town).people.length))[0];
@@ -283,30 +311,34 @@ export async function runOne(c: Cell, live: { spent: Record<string, number> }) {
     return ruleMarks.filter(([file, about]) => t.includes(file) || t.includes(about)).map(([file]) => file);
   };
   const tries: [string, string][] = [];
+  // the rehearse tool, the same whichever way it comes with
+  const rehearse = async (input: any) => {
+    if (tries.length >= 3) throw new Error("no rehearsals left; give your answer");
+    const a = String(input?.a ?? ""), b = String(input?.b ?? "");
+    if (!ids.has(a) || !ids.has(b) || a === b) throw new Error("a and b must be two different person ids");
+    tries.push([a, b]);
+    const ch = await changes(c.town, [a, b]);
+    const lines = (es: any[]) => es.slice(0, 80).map((e) => `day ${e.day}: ${e.text}`).join("\n") + (es.length > 80 ? `\n(${es.length - 80} more)` : "");
+    return `Rehearsal ${tries.length} of 3, thread between ${a} and ${b}.\nWhat happens that would not have happened:\n${lines(ch.fresh) || "(nothing)"}\n\nWhat no longer happens:\n${lines(ch.gone) || "(nothing)"}`;
+  };
+  const withNote = (system: string) => (rehearses(c.cond) ? `${system}\n\n${REHEARSE}` : system);
   return session(c, live, (text) => ({ seen: seen(text), rules: rulesIn(text) }), async (s) => {
     const goalText = goalMessage(goal.ask);
     if (c.cond === "text") return ask(c.model, SYSTEM.text(townAsText(seed)), goalText, [], null, s.opts);
-    if (c.cond === "search") {
+    if (c.cond === "text-rehearse") return ask(c.model, withNote(SYSTEM.text(townAsText(seed))), goalText, [REHEARSE_TOOL], s.logged((_n, i) => rehearse(i)), s.opts);
+    if (c.cond === "search" || c.cond === "search-rehearse") {
       if (!searches.has(c.town)) searches.set(c.town, openSearch(c.town));
       const search = await searches.get(c.town)!;
-      const call = s.logged(async (_n, i) => {
+      const call = s.logged(async (name, i) => {
+        if (name === "rehearse") return rehearse(i);
         const rs = await search(String(i?.query ?? ""), i?.k);
         return rs.map((r) => `[${r.id}] ${r.text}`).join("\n") || "(nothing found)";
       });
-      return ask(c.model, SYSTEM.search, goalText, [SEARCH_TOOL], call, s.opts);
+      return ask(c.model, withNote(SYSTEM.search), goalText, rehearses(c.cond) ? [SEARCH_TOOL, REHEARSE_TOOL] : [SEARCH_TOOL], call, s.opts);
     }
     return withMcp(c.town, async (tools, mcpCall) => {
       const all = c.cond === "rehearse" ? [...tools, REHEARSE_TOOL] : tools;
-      const call = s.logged(async (name, input) => {
-        if (name !== "rehearse") return mcpCall(name, input);
-        if (tries.length >= 3) throw new Error("no rehearsals left; give your answer");
-        const a = String(input?.a ?? ""), b = String(input?.b ?? "");
-        if (!ids.has(a) || !ids.has(b) || a === b) throw new Error("a and b must be two different person ids");
-        tries.push([a, b]);
-        const ch = await changes(c.town, [a, b]);
-        const lines = (es: any[]) => es.slice(0, 80).map((e) => `day ${e.day}: ${e.text}`).join("\n") + (es.length > 80 ? `\n(${es.length - 80} more)` : "");
-        return `Rehearsal ${tries.length} of 3, thread between ${a} and ${b}.\nWhat happens that would not have happened:\n${lines(ch.fresh) || "(nothing)"}\n\nWhat no longer happens:\n${lines(ch.gone) || "(nothing)"}`;
-      });
+      const call = s.logged((name, input) => (name === "rehearse" ? rehearse(input) : mcpCall(name, input)));
       return ask(c.model, c.cond === "rehearse" ? SYSTEM.rehearse : SYSTEM.graph, goalText, all, call, s.opts);
     });
   }, async (ans) => {
@@ -331,31 +363,35 @@ async function runWard(c: Cell, live: { spent: Record<string, number> }) {
   };
   const tries: string[] = [];
   const name = (d: number) => DAYS[d];
+  // the rehearse tool, the same whichever way it comes with
+  const rehearse = async (input: any) => {
+    if (tries.length >= 3) throw new Error("no rehearsals left; give your answer");
+    const person = Number(input?.person), day = DAYS.indexOf(String(input?.day ?? "").slice(0, 3));
+    if (!ids.has(person) || day < 0) throw new Error("person must be a person id and day one of Mon, Tue, Wed, Thu, Fri");
+    if (person === q.index || person === q.target) throw new Error("not allowed: pick someone other than the index case and the person to keep clear");
+    tries.push(`${person} ${name(day)}`);
+    const r = await playAway(c.town, q.index, { person, day });
+    const now = r.cases.find(([id]: [number, number]) => id === q.target);
+    return `Rehearsal ${tries.length} of 3: with ${person} kept away on ${name(day)}, ${q.target} ${now ? `still turns positive, at t=${now[1]}` : "stays clear all week"}. ${r.after} people positive by the end (${r.before} as it happened).`;
+  };
+  const withNote = (system: string) => (rehearses(c.cond) ? `${system}\n\n${REHEARSE_WARD(w)}` : system);
   return session(c, live, (text) => ({ seen: seen(text), rules: /CONTACT \{t: \$t\}|spread/.test(text) ? ["spread"] : [] }), async (s) => {
     if (c.cond === "text") return ask(c.model, SYSTEM_WARD.text(w), questionText(w, q, true), [], null, s.opts);
-    if (c.cond === "search") {
+    if (c.cond === "text-rehearse") return ask(c.model, withNote(SYSTEM_WARD.text(w)), questionText(w, q, true), [REHEARSE_TOOL_WARD], s.logged((_n, i) => rehearse(i)), s.opts);
+    if (c.cond === "search" || c.cond === "search-rehearse") {
       const key = `${c.town}:${q.index}`;
       if (!searches.has(key)) searches.set(key, openSearch(key));
       const search = await searches.get(key)!;
-      const call = s.logged(async (_n, i) => {
+      const call = s.logged(async (tool, i) => {
+        if (tool === "rehearse") return rehearse(i);
         const rs = await search(String(i?.query ?? ""), i?.k);
         return rs.map((r) => `[${r.id}] ${r.text}`).join("\n") || "(nothing found)";
       });
-      return ask(c.model, SYSTEM_WARD.search(w), questionText(w, q, false), [SEARCH_TOOL_WARD], call, s.opts);
+      return ask(c.model, withNote(SYSTEM_WARD.search(w)), questionText(w, q, false), rehearses(c.cond) ? [SEARCH_TOOL_WARD, REHEARSE_TOOL_WARD] : [SEARCH_TOOL_WARD], call, s.opts);
     }
     return withMcp(`${c.town}-${q.index}`, async (tools, mcpCall) => {
       const all = c.cond === "rehearse" ? [...tools, REHEARSE_TOOL_WARD] : tools;
-      const call = s.logged(async (tool, input) => {
-        if (tool !== "rehearse") return mcpCall(tool, input);
-        if (tries.length >= 3) throw new Error("no rehearsals left; give your answer");
-        const person = Number(input?.person), day = DAYS.indexOf(String(input?.day ?? "").slice(0, 3));
-        if (!ids.has(person) || day < 0) throw new Error("person must be a person id and day one of Mon, Tue, Wed, Thu, Fri");
-        if (person === q.index || person === q.target) throw new Error("not allowed: pick someone other than the index case and the person to keep clear");
-        tries.push(`${person} ${name(day)}`);
-        const r = await playAway(c.town, q.index, { person, day });
-        const now = r.cases.find(([id]: [number, number]) => id === q.target);
-        return `Rehearsal ${tries.length} of 3: with ${person} kept away on ${name(day)}, ${q.target} ${now ? `still turns positive, at t=${now[1]}` : "stays clear all week"}. ${r.after} people positive by the end (${r.before} as it happened).`;
-      });
+      const call = s.logged((tool, input) => (tool === "rehearse" ? rehearse(input) : mcpCall(tool, input)));
       return ask(c.model, c.cond === "rehearse" ? SYSTEM_WARD.rehearse(w) : SYSTEM_WARD.graph(w), questionText(w, q, false), all, call, s.opts);
     }, 12000);
   }, async (ans) => {
@@ -443,14 +479,36 @@ async function deepseekBalance() {
   } catch { return Infinity; }
 }
 
+// Get ready what the runs share before they start: boards, search stores, the untouched seasons.
+export async function warmUp(todo: Cell[]) {
+  for (const c of todo) {
+    if (isWorld(c.town)) {
+      const q = c.goal as Question;
+      if (c.cond === "graph" || c.cond === "rehearse") boardOf(`${c.town}-${q.index}`);
+      if (c.cond.startsWith("search") && !searches.has(`${c.town}:${q.index}`)) searches.set(`${c.town}:${q.index}`, openSearch(`${c.town}:${q.index}`));
+    }
+  }
+  await Promise.all(searches.values());
+  for (const town of new Set(todo.filter((c) => !isWorld(c.town)).map((c) => c.town))) {
+    if (todo.some((c) => c.town === town && (c.cond === "graph" || c.cond === "rehearse"))) boardOf(town);
+    if (todo.some((c) => c.town === town && c.cond.startsWith("search"))) {
+      if (!searches.has(town)) searches.set(town, openSearch(town));
+      await searches.get(town);
+    }
+    if (todo.some((c) => c.town === town && rehearses(c.cond))) await season(town, null);
+  }
+}
+
 // ---- run a plan: lanes per provider, resume, stop at the cap
 async function main() {
   const plan = arg("plan", "pilot");
   const lanes = Object.fromEntries(arg("lanes", "openai=8,anthropic=4,deepseek=8").split(",").map((x) => x.split("=")).map(([k, v]) => [k, Number(v)]));
   const only = arg("only", "");
+  // --reps 1 or --reps 1,2: only those rounds of the plan (a dear plan can then go one whole round at a time)
+  const reps = arg("reps", "") ? arg("reps", "").split(",").map(Number) : null;
   const history = loadRuns();
   const done = new Set(history.filter((r) => r.stop !== "error").map((r) => r.id));
-  let todo = plan.split(",").flatMap((p) => cells(p)).filter((c) => !done.has(keyOf(c)) && (!only || c.model === only));
+  let todo = plan.split(",").flatMap((p) => cells(p)).filter((c) => !done.has(keyOf(c)) && (!only || c.model === only) && (!reps || reps.includes(c.rep)));
   tallyFromDisk();
   const est: Record<string, number> = {};
   for (const c of todo) est[c.model] = (est[c.model] ?? 0) + estimate(c, history);
@@ -463,20 +521,7 @@ async function main() {
     return;
   }
   for (const m of new Set(todo.map((c) => c.model))) if (!process.env[KEY[provider(m)]]) { console.error(`${m} needs ${KEY[provider(m)]}`); process.exit(1); }
-  // warm up what the runs share: boards, search stores, the untouched seasons
-  for (const c of todo) {
-    if (isWorld(c.town)) {
-      const q = c.goal as Question;
-      if (c.cond === "graph" || c.cond === "rehearse") boardOf(`${c.town}-${q.index}`);
-      if (c.cond === "search" && !searches.has(`${c.town}:${q.index}`)) searches.set(`${c.town}:${q.index}`, openSearch(`${c.town}:${q.index}`));
-    }
-  }
-  await Promise.all(searches.values());
-  for (const town of new Set(todo.filter((c) => !isWorld(c.town)).map((c) => c.town))) {
-    if (todo.some((c) => c.town === town && (c.cond === "graph" || c.cond === "rehearse"))) boardOf(town);
-    if (todo.some((c) => c.town === town && c.cond === "search")) await openSearch(town);
-    if (todo.some((c) => c.town === town && c.cond === "rehearse")) await season(town, null);
-  }
+  await warmUp(todo);
   const live = { spent };
   const stopped = new Set<string>();
   const byProvider = new Map<string, Cell[]>();

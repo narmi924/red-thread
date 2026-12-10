@@ -1,6 +1,6 @@
 # The matchmaker experiment
 
-When does an AI agent do better with a graph than with the same facts as text, and what does it cost? This file has the method, every number, and where the graph did not win, first for the made-up town and then, under [The ward](#the-ward), for a real hospital ward. The README has the short version.
+When does an AI agent do better with a graph than with the same facts as text, and what does it cost? This file has the method, every number, and where the graph did not win, first for the made-up town and then, under [The ward](#the-ward), for a real hospital ward. [Rehearsal without the graph](#rehearsal-without-the-graph) asks whether the graph or the rehearsal did the work, and [By question](#by-question) counts the main results by question instead of by try. The README has the short version.
 
 ## The task
 
@@ -214,7 +214,7 @@ Tallied from token counts at list price (cached input at the cached price), ever
 
 ## The ward
 
-The same test on real contacts. The contacts are real; the infection is played over them by one written rule. The question is one an infection-control team asks: keep which one person away for which one day, so that this patient never turns positive?
+The same test on real contacts. The contacts are real; the infection is played over them by one written rule. The question is a contact-tracing one: keep which one person away for which one day, so that this patient never turns positive?
 
 ### Data
 
@@ -427,3 +427,118 @@ All before the first full run unless noted.
 - **Provider errors.** The runner had retried only rate limits and dropped connections. After a GPT-6 Luna try stopped on an OpenAI server error, server errors are waited out and retried too, and a try that still failed is run again.
 - **Order of runs.** The pilot put Claude Haiku 5.5's full run about $4 over its budget. The plan cut from the end, which would have dropped Haiku on the made-up towns, the only same-model comparison between the town and the ward. The school's third try was moved after the towns instead, to be cut first. In the end the money was enough for all of it.
 - **The cost chart's x-axis.** Planned as people; drawn as the length of the week as text, because on real records the two do not go together (see 3).
+
+## Rehearsal without the graph
+
+In the four ways above, the rehearse tool only ever came with the graph, so "graph + rehearse" cannot say how much of its score is the graph's and how much the rehearsal's. On 10 December, after those results were in, the same tool was given to the text side and the search side. The questions, the wishes, the judging and the rest of the prompts did not change.
+
+| Way | What the agent gets |
+| --- | --- |
+| `text-rehearse` | `text`, plus the `rehearse` tool. |
+| `search-rehearse` | `search`, plus the `rehearse` tool. |
+
+The tool is the same code as in `rehearse`, at most three rehearsals per try, and its note is the same sentence added to each way's own instructions (`tools/lib/prompts.ts`, `tools/lib/wardbrief.ts`). A rehearsal loads a fresh copy of the world into Relate and plays it again by the same Cypher rules with the one change, so the agent gets Relate's answer even when it never sees the graph.
+
+### How it was run
+
+- **Claude Haiku 5.5:** the ward, text and search with rehearsal, three tries per question (144 tries); the school, search with rehearsal, three tries (48), and text with rehearsal, three rounds of the 16 questions (48); the 37- and 922-person towns, text with rehearsal on the two hardest tiers, three tries (48).
+- **GPT-6 Luna:** the ward, text with rehearsal, three tries (72).
+- **GPT-6.2 Sol:** the 37- and 922-person towns, text with rehearsal, the eight wishes 5 or 6 causes away, two tries each (16). With rehearsals, a try that sends the 922-person town as text cost $0.17 to $0.40, and the account had room for 16. They are compared with the first two tries of the other ways on the same wishes.
+- Search with rehearsal ran on the ward and the school only. DeepSeek Flash did not run.
+- 12 trial tries came first (one or two questions per world and model), kept in `runs.rl` as pilot and not counted. The runner, the 15-minute limit, the records and the `alone` cost are as before.
+
+### What came out
+
+| Same model, same questions | Text | Text + rehearse | Search | Search + rehearse | Graph | Graph + rehearse |
+| --- | --- | --- | --- | --- | --- | --- |
+| Ward, Claude Haiku 5.5 | 63/72, $0.014 | 68/72, $0.011 | **72/72**, $0.032 | 71/72, $0.012 | 69/72, $0.023 | 69/72, $0.014 |
+| Ward, GPT-6 Luna | 63/72, $0.006 | 68/72, $0.006 | | | **71/72**, $0.008 | **71/72**, $0.003 |
+| High school, Claude Haiku 5.5 | 33/48, $0.157 | 43/48, $0.141 | 44/48, $0.036 | 45/48, $0.013 | 39/48, $0.035 | **47/48**, $0.021 |
+| Towns of 37 and 922, wishes 5-6 causes away, GPT-6.2 Sol | 4/16, $0.083 | **16/16**, $0.162 | 3/16, $0.086 | | 8/16, $0.117 | **16/16**, $0.077 |
+| The same wishes, Claude Haiku 5.5 | 4/24, $0.008 | 13/24, $0.015 | | | 9/24, $0.142 | **19/24**, $0.102 |
+
+Each cell is right tries, then the cost of one try (`alone`). The ward, school and Haiku rows are the first three tries of every question; Sol's row is the first two, because text with rehearsal ran twice.
+
+| Wishes 5-6 causes away | Text | Text + rehearse | Graph | Graph + rehearse |
+| --- | --- | --- | --- | --- |
+| 37 people, GPT-6.2 Sol, two tries | 2/8, $0.042 | **8/8**, $0.042 | 6/8, $0.091 | **8/8**, $0.059 |
+| 922 people, GPT-6.2 Sol, two tries | 2/8, $0.124 | **8/8**, $0.281 | 2/8, $0.143 | **8/8**, $0.095 |
+| 37 people, Claude Haiku 5.5, three tries | 2/12, $0.004 | **9/12**, $0.013 | 6/12, $0.033 | **9/12**, $0.038 |
+| 922 people, Claude Haiku 5.5, three tries | 2/12, $0.012 | 4/12, $0.017 | 3/12, $0.250 | **10/12**, $0.165 |
+
+- **The rehearsal did most of the work.** GPT-6.2 Sol met all 16 far wishes with text and rehearsal, as many as with the graph and rehearsal; without rehearsal it met 4 from the text and 8 from the graph. On the ward, text with rehearsal went from 63 to 68 of 72 for both Haiku and Luna; on the school, from 33 to 43 of 48.
+- **It took away the obvious wrong answer.** With the text alone, 8 of Haiku's 9 misses on the ward and 4 of Luna's 9 kept away the person who passed it to the patient. With rehearsal, one each. On the questions where that move fails, the first rehearsal kept that person away in 44 of the 72 tries, and when the patient still turned positive the agent tried someone else.
+- **When text with rehearsal was wrong, it had run out.** All 13 of its wrong answers on the ward and the school came after three rehearsals none of which kept the patient clear. On the towns, 13 of Haiku's 19 misses had used all three.
+- **A small model in a big world still needed the graph.** Claude Haiku 5.5 on the 922-person town met 4 of 12 far wishes with text and rehearsal and 10 of 12 with the graph and rehearsal; one tier nearer (3 or 4 causes), 9 of 12 against 12 of 12. On the 37-person town the two were level at 9 of 12.
+- **A long text stays costly.** On the school (153k tokens as text), Claude Haiku 5.5 paid $0.141 a try for text and rehearsal, $0.021 for the graph and rehearsal and $0.013 for search and rehearsal. On the 922-person town a try of text and rehearsal cost GPT-6.2 Sol $0.281, three times the $0.095 of the graph and rehearsal: 3.1 turns and 129k input tokens a try, almost none of them cached, where the graph and rehearsal had 151k, 78% cached. For Haiku the same town as text is 66k tokens, and there text with rehearsal was the cheaper way ($0.017 against $0.165) but met 4 of 12.
+- **Search with rehearsal** met about as many as search alone (71/72 and 45/48, against 72/72 and 44/48) for about a third of the price, because it searched less: 6 and 8 searches a try instead of 10 and 12. Its 3 misses on the school kept the student themself at home, which the question rules out, without having rehearsed.
+
+### All the numbers
+
+The same columns as the tables under The ward. For these two ways, Queries counts searches and rehearsals together.
+
+#### Claude Haiku 5.5, the ward (75 people)
+
+| Way | 1-2 steps | 3-4 | 5+ | Obvious works | Obvious fails | All | $ a try | Tokens | Queries | Seconds | No answer |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| text-rehearse | 24/24 | 22/24 | 22/24 | 36/36 | 32/36 | 68/72 | 0.011 | 117k | 1.4 | 48 | 0 |
+| search-rehearse | 24/24 | 23/24 | 24/24 | 36/36 | 35/36 | 71/72 | 0.012 | 114k | 7.5 | 74 | 1 |
+
+#### GPT-6 Luna, the ward (75 people)
+
+| Way | 1-2 steps | 3-4 | 5+ | Obvious works | Obvious fails | All | $ a try | Tokens | Queries | Seconds | No answer |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| text-rehearse | 24/24 | 23/24 | 21/24 | 36/36 | 32/36 | 68/72 | 0.006 | 116k | 1.8 | 22 | 0 |
+
+#### Claude Haiku 5.5, the high school (327 people)
+
+| Way | 1-2 steps | 3-4 | 5+ | Obvious works | Obvious fails | All | $ a try | Tokens | Queries | Seconds | No answer |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| text-rehearse |  | 21/24 | 22/24 | 24/24 | 19/24 | 43/48 | 0.141 | 416k | 1.8 | 68 | 1 |
+| search-rehearse |  | 21/24 | 24/24 | 23/24 | 22/24 | 45/48 | 0.013 | 129k | 8.8 | 87 | 0 |
+
+#### The made-up towns (37 and 922 people)
+
+| Model | Town | Way | 3-4 | 5-6 | All | $ a try | Tokens | Queries | Seconds | No answer |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Claude Haiku 5.5 | 37 | text-rehearse | 7/12 | 9/12 | 16/24 | 0.010 | 53k | 2.4 | 78 | 0 |
+| Claude Haiku 5.5 | 922 | text-rehearse | 9/12 | 4/12 | 13/24 | 0.014 | 197k | 2.2 | 53 | 0 |
+| GPT-6.2 Sol | 37 | text-rehearse |  | 8/8 | 8/8 | 0.042 | 15k | 2.4 | 41 | 0 |
+| GPT-6.2 Sol | 922 | text-rehearse |  | 8/8 | 8/8 | 0.281 | 132k | 2.1 | 56 | 0 |
+
+### Spending
+
+Tallied the same way, every try included:
+
+| Model | Main runs | Pilot | Total |
+| --- | --- | --- | --- |
+| Claude Haiku 5.5 | 288 tries, $5.98 | 8, $0.12 | $6.10 |
+| GPT-6 Luna | 72, $0.18 | 2, $0.01 | $0.19 |
+| GPT-6.2 Sol | 16, $2.58 | 2, $0.31 | $2.89 |
+
+388 tries in all, $9.18. The README's report card (36 tries of `npm run bench` with Claude Haiku 5.5 on new ward questions) was charged $0.59 more; the card itself shows $0.64, the sum of the `alone` costs. Its tries are not in `runs/`.
+
+### What was changed along the way
+
+- **Added after the results.** The two ways were added after the four ways' results were in and published. No earlier try was run again or changed, and the question files were not touched.
+- **Two tries for GPT-6.2 Sol.** Three would not fit in the account; see How it was run.
+- **The school with text and rehearsal** is the costliest cell, so it ran one whole round of the 16 questions at a time, to stop between rounds if the money ran short. All three rounds fit (15/16, 14/16, 14/16).
+- **Order.** Claude Haiku 5.5's cells and the OpenAI cells ran at the same time, on separate accounts, and the first round of the school with text and rehearsal ran alongside Haiku's other cells once the money clearly covered both. Every try starts from the same world and prompt, so the order does not change a result.
+
+## By question
+
+The tries above are not independent. The same model reading the same text tends to make the same mistake every time it is asked (on "Bo ends up locked in the constable's cells" the text side named Bo and Mei in 15 of its 23 tries), so ten right tries can be one easy question asked ten times. The experiment asked 96 different questions: 48 generated wishes in the four towns, the 8 written by hand, 24 on the ward and 16 on the school.
+
+Here the README's top lines are counted by question instead of by try. Each cell is the number of questions met in every one of their first three tries, then the number met in none.
+
+| Questions | Text | Search | Graph | Graph + rehearse | Text + rehearse | Search + rehearse |
+| --- | --- | --- | --- | --- | --- | --- |
+| Town, wishes 5-6 causes away, GPT-6.2 Sol, four towns (16) | 5, 9 | 5, 9 | **11, 2** | | | |
+| The same in the 37- and 922-person towns, first two tries (8) | 2, 6 | 1, 6 | 4, 4 | **8, 0** | **8, 0** | |
+| The same wishes, Claude Haiku 5.5 (8) | 0, 6 | | 2, 4 | **5, 1** | 4, 3 | |
+| Ward, obvious answer wrong (12) | 5, 0 | **12, 0** | 10, 0 | 9, 0 | 7, 0 | 11, 0 |
+| High school, Claude Haiku 5.5 (16) | 8, 2 | 12, 0 | 8, 0 | **15, 0** | 12, 0 | 13, 0 |
+
+On the ward, a question counts as met in every try only if every model met it in every try: text, graph and graph with rehearsal ran with three models, search and search with rehearsal with Claude Haiku 5.5, text with rehearsal with Haiku and GPT-6 Luna.
+
+By question the picture is the same as by try: from the text alone, 9 of Sol's 16 far wishes were never met, against 2 from the graph. In the two towns where rehearsal ran, none of the 8 was missed every time once Sol could rehearse, from the graph or from the text.

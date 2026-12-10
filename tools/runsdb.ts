@@ -43,6 +43,9 @@ for (const r of all) if (!r.tie && r.seconds >= 899 && r.stop !== "timeout") r.s
 const again = new Set(all.filter((r) => r.stop !== "error").map((r) => r.id));
 const runs = all.filter((r) => !(r.stop === "error" && again.has(r.id))).filter((r) => (process.argv.includes("--with-smoke") || !/^(smoke|pilot-)/.test(r.plan)) && r.stop !== "budget");
 const isWorld = (t: string) => t === "ward" || t === "school";
+// the page draws the four ways in; the rehearse tool without the graph (text-rehearse, search-rehearse, 12-10) is in
+// runs.rl and EXPERIMENT.md only
+const FOUR = ["text", "search", "graph", "rehearse"];
 const pilot = (plan: string) => plan === "pilot" || plan.endsWith("-pilot");
 const goals = Object.keys(TOWNS).flatMap((t) => {
   const f = join(root, "goals", `${t}.json`);
@@ -152,7 +155,7 @@ const rate = (rs: any[]) => ({ met: rs.filter((r) => r.ok).length, n: rs.length 
 const mean = (xs: number[]) => (xs.length ? xs.reduce((a, b) => a + b, 0) / xs.length : null);
 // the charts compare like with like: the first three tries of every goal. Cells whose answers split got up to
 // ten tries (plan "fill"); those extra tries are in runs.rl and EXPERIMENT.md, not in the averages here.
-const main = runs.filter((r) => !pilot(r.plan) && r.group === "generated" && r.rep <= 3);
+const main = runs.filter((r) => !pilot(r.plan) && r.group === "generated" && r.rep <= 3 && FOUR.includes(r.cond));
 const cells: any[] = [];
 const keys = new Set(main.map((r) => `${r.model}|${r.cond}|${r.town}`));
 for (const k of keys) {
@@ -208,7 +211,7 @@ console.log(`web/runs.json: ${replay.length} goals to replay`);
 
 // ---- web/ward.json: the ward and the school on the page: success by way in and by steps, the cost of one try by
 // size (with three more real records that were only counted), and runs to replay on the ward
-const wr = runs.filter((r) => isWorld(r.town) && !pilot(r.plan) && r.rep <= 3);
+const wr = runs.filter((r) => isWorld(r.town) && !pilot(r.plan) && r.rep <= 3 && FOUR.includes(r.cond));
 const wcells: any[] = [];
 for (const k of new Set(wr.map((r) => `${r.model}|${r.cond}|${r.town}`))) {
   const [model, cond, world] = k.split("|");

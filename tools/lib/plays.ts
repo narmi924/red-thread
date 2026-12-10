@@ -2,7 +2,7 @@
 // process while it runs. Long-running tools play seasons in child processes instead, and remember the result:
 // the same town and the same thread always give the same season.
 import { spawn } from "node:child_process";
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, renameSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { root } from "./town.ts";
 import type { TownEvent } from "../../engine/sim.ts";
@@ -33,7 +33,9 @@ export function season(town: string, tie: [string, string] | null): Promise<Town
         if (code !== 0) return fail(new Error(`season ${key} failed: ${err.slice(-400)}`));
         const events = JSON.parse(out);
         mkdirSync(join(cacheDir, key.split("/")[0]), { recursive: true });
-        writeFileSync(file, out);
+        // written whole, then moved into place, so another runner never reads half a file
+        writeFileSync(`${file}.${process.pid}`, out);
+        try { renameSync(`${file}.${process.pid}`, file); } catch { /* another runner put the same season there first */ }
         ok(events);
       });
     };
