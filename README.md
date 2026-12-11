@@ -59,6 +59,8 @@ The relationships that matter are the ones the story runs on: who loves, owes, s
 
 ## How it uses Relate
 
+<p align="center"><img src="assets/architecture.svg" alt="The whole system: two worlds written as seeds and Cypher rules run on Relate in the browser and in Node, each world is saved as one .rl file, a model gets the world four ways, and every answer goes back to Relate to be played by the same rules before the try is kept in runs.rl."></p>
+
 - **Mode:** single file. `town.rl` is the town with one full season; `ward.rl` and `school.rl` are the ward and the high school with one week played; `runs.rl` is every try of the experiment.
 - **Why this mode:** a town or a ward is a file you can hand to anyone, query with one command, or serve to an agent. The browser builds the same graph from the same seed or contact records and the same rules. The same choices always give the same history, and tests check that the Node and WebAssembly builds agree.
 - **What the graph models:**
@@ -70,6 +72,10 @@ The relationships that matter are the ones the story runs on: who loves, owes, s
   - In `runs.rl`: `(:Run)-[:FOR]->(:Goal)-[:IN]->(:World)`, `(:Run)-[:STEP]->(:Step)-[:NEXT]->(:Step)`, `(:Step)-[:SAW]->(:Person)`, `(:Step)-[:READ]->(:Rule)`, `(:Run)-[:TIED]->(:Person)` in the town, `(:Run)-[:KEPT_AWAY {day}]->(:Person)` in the ward.
 - **Rehearsal:** the `rehearse` tool loads the world into a fresh in-memory Relate graph, plays it again by the same Cypher rules with the agent's one change, and lists what differs from the world as it was (`tools/lib/plays.ts`, `tools/ward.ts`). A week of the ward takes about 0.5 s, a season of the 37-person town 0.5 s, of the 922-person town 8 s.
 - **Relate features used:** `@relate/relate-wasm` in a Web Worker (the season, the ward's week, every trace, the rule editors and the in-page agent all run in your tab), OPFS persistence, `@relate/relate` in Node, `relate serve --mcp stdio` for the agents, vector and full-text indexes with `SEARCH` for the search condition, variable-length paths, `COLLECT`/`EXISTS` subqueries, query parameters for the ward's rule, and the CLI.
+
+One try from start to finish, as kept in `runs.rl`: Claude Haiku 5.5 on the ward with the graph and the rehearse tool, 9 December.
+
+<p align="center"><img src="assets/one-try.svg" alt="One recorded try as a sequence: the model gets the question, sends Cypher queries to the ward graph over Relate's MCP server, rehearses keeping doctor 1148 away on Wednesday (patient 1702 still turns positive), queries again, rehearses Tuesday (1702 stays clear), answers AWAY: 1148 Tue, the runner plays the week again to check it, and the try is written to runs.rl. 11 tool calls, 44 seconds, $0.006."></p>
 
 ## Setup and run
 
